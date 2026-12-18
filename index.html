@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gesta fitness RPG</title>
+<title>Kalura fitness RPG</title>
 <meta name="claude:search" content="App de fitness con progresión de rol: creas un héroe personalizado, eliges clase y cada entrenamiento que registras le da experiencia y atributos. Los poderes son más de 50 habilidades reales por disciplina (flexión, muscle-up, split, pino, mortal, maratón) que se consiguen superando pruebas de progresión. Incluye misiones diarias, jefe semanal, logros y rachas. Estética cálida y minimalista en crema y marrón con un avatar 3D que se puede girar, cambia de equipo al subir de nivel y adopta poses como split, pino o arabesque. Propone un plan de ejercicios para cada habilidad. Similar a un tracker de entrenamientos gamificado o un RPG de hábitos.">
 <style>@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2) format('woff2')}
 @font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-500.woff2) format('woff2')}
@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Gesta">
+<meta name="apple-mobile-web-app-title" content="Kalura">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root{color-scheme:light;--bg:#fffaf5;--pan:#fffdfa;--pan2:#f6f1ec;--line:#ebe1d6;--ink:#1f100c;--mut:#7d6b5f;--red:#c2557a;--red2:#e9a3b9;--dark:#2e1e16;--cream:#fffaf5;--ok:#7d9a6c;--steel:#9c8a7d}
@@ -353,7 +353,7 @@ input[type=text],input[type=number],select,.dico,.node .st,.node.rec,.lt i{backg
 <header>
   <div class="logo">
     <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L34 9 V21 C34 30 27 36 20 38 C13 36 6 30 6 21 V9 Z" fill="#1f100c"/><path d="M20 9 L22 22 L20 30 L18 22 Z" fill="#fffaf5"/><rect x="13" y="20" width="14" height="3" rx="1" fill="#e9a3b9"/></svg>
-    <div><h1>Gesta</h1><div class="sub">Entrena. Sube de nivel. Forja tu leyenda.</div></div>
+    <div><h1>Kalura</h1><div class="sub">Entrena. Sube de nivel. Forja tu leyenda.</div></div>
   </div>
   <div class="save" id="save">Guardado en este navegador</div>
 </header>
@@ -771,7 +771,7 @@ const ICON={hoy:'<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1
 const WARM={calistenia:'Calienta 5-8 min: círculos de hombros y muñecas, 2 series suaves del primer ejercicio.',gimnasia:'Calienta 8 min: muñecas, hombros, puente suave y saltos ligeros.',flexibilidad:'Calienta 5-10 min hasta sudar un poco; nunca estires en frío ni con rebotes.',fuerza:'Calienta 5 min y sube en escalera: 10 reps con la barra, 5 al 50 %, 3 al 70 % y 1-2 al 85 % antes de tus series.',carrera:'Empieza con 5-10 min de trote muy suave y movilidad de tobillos y cadera.',otros:'Calienta 5 min con movilidad general y pulsaciones suaves.'};
 const PARQ=['¿Te ha dicho un médico que tienes un problema de corazón o de tensión arterial?','¿Sientes dolor en el pecho en reposo, en tu día a día o al hacer ejercicio?','¿Pierdes el equilibrio por mareo o has perdido el conocimiento en el último año?','¿Tienes diagnosticada otra enfermedad crónica (aparte de corazón o tensión)?','¿Tomas medicación recetada para una enfermedad crónica?','¿Tienes un problema de huesos, articulaciones o tejidos blandos que pueda empeorar con el ejercicio?','¿Te ha dicho un médico que solo hagas actividad física supervisada?'];
 const LIMIT={rep:[0,300],s:[0,3600],cm:[0,200],cmg:[0,150],kg:[0,400],kge:[0,400],min:[0,600],km:[0,300],m:[0,20000],t5:[10,120],t10:[20,240],tl:[.05,1440],sl:[5,120],xh:[0,5]};
-const APP_URL='https://claude.ai/artifact/7fZRyJ5UA7ztRm6vMo6Nv7';
+const APP_URL=(location.hostname.endsWith("github.io")?location.origin+location.pathname.replace(/index\.html$/,""):"https://rucaher-del.github.io/Gesta/");
 function track(ev,props){try{const k='gesta.ev',a=JSON.parse(localStorage.getItem(k)||'[]');a.push({ev,ts:Date.now(),...(props||{})});localStorage.setItem(k,JSON.stringify(a.slice(-300)))}catch(e){}}
 try{const r=new URLSearchParams(location.search).get('ref');if(r&&/^[A-Z0-9]{4,10}$/.test(r))localStorage.setItem('gesta.ref',r)}catch(e){}
 const newCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');
@@ -943,7 +943,7 @@ function render(){const app=$('#app'),nav=$('#nav'),fab=$('#fab');if(S.profile&&
  const st=$('#st3');if(st&&mount3d(st,S.profile,D.tier)){const ps=$('#poses');if(ps){ps.hidden=false;document.querySelectorAll('[data-pose]').forEach(b=>b.onclick=()=>{H3.pose=b.dataset.pose;H3.dirty=1;document.querySelectorAll('[data-pose]').forEach(x=>x.setAttribute('aria-pressed',x===b))})}}
  bindMain(D);weekly(D);armRem()}
 let sumShown=false,remT;
-function armRem(){clearTimeout(remT);const h=S.profile?.remH;if(h==null)return;const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate(),h);if(t<=n)return;remT=setTimeout(()=>{const today=S.log.some(e=>e.kind!=='trial'&&dkey(e.ts)===dkey(Date.now()));if(today)return;try{if(window.Notification&&Notification.permission==='granted')new Notification('Gesta',{body:'Es tu hora de entrenar. Tu héroe te espera.'})}catch(e){}if(view==='hoy')render()},Math.min(t-n,2147e6))}
+function armRem(){clearTimeout(remT);const h=S.profile?.remH;if(h==null)return;const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate(),h);if(t<=n)return;remT=setTimeout(()=>{const today=S.log.some(e=>e.kind!=='trial'&&dkey(e.ts)===dkey(Date.now()));if(today)return;try{if(window.Notification&&Notification.permission==='granted')new Notification('Kalura',{body:'Es tu hora de entrenar. Tu héroe te espera.'})}catch(e){}if(view==='hoy')render()},Math.min(t-n,2147e6))}
 function weekly(D){if(sumShown)return;const wk=weekKey(Date.now()),pw=addDays(wk,-7),p=S.profile;if(p.sumWk===wk||(p.created&&p.created>=new Date(wk+'T00:00').getTime()))return;const L=S.log.filter(e=>weekKey(e.ts)===pw);sumShown=true;putProfile({...p,sumWk:wk});if(!L.length)return;
  const T=L.filter(e=>e.kind!=='trial'),min=T.reduce((s,e)=>s+e.min,0),xp=L.reduce((s,e)=>s+(e.xp||0)+(e.qx||0)+(e.bx||0),0),days=new Set(T.map(e=>dkey(e.ts))).size,pass=L.filter(e=>e.kind==='trial'&&e.pass).length,boss=L.some(e=>e.boss),b=bossFor(pw);
  const m=$('#modal');$('#mcard').innerHTML=`<div class="burst" aria-hidden="true"></div><div class="note">Resumen de la semana pasada</div><h2 class="mt" style="font-size:30px">${days} ${days===1?'día':'días'} entrenando</h2><div class="rr" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;text-align:left">${[['Minutos',min],['XP ganada',xp],['Pruebas superadas',pass],['Jefe',boss?'Derrotado':'Escapó']].map(([k,v])=>`<div class="card" style="padding:12px;background:var(--pan2);border:0"><div class="note">${k}</div><b style="font-size:22px">${v}</b></div>`).join('')}</div><p class="mut mt">${boss?`Venciste a ${esc(b.name)}.`:'Esta semana hay un nuevo jefe. ¡A por él!'} ${days>=(p.days||3)?'Cumpliste tu objetivo de días.':`Tu objetivo son ${p.days||3} días por semana.`}</p><button class="pri full mt" id="mclose">Empezar la semana</button>`;m.classList.add('show');$('#mclose').onclick=()=>m.classList.remove('show')}
@@ -971,7 +971,7 @@ function bindMain(D){
    const A=derive();if(g.power){track('power_unlocked',{sk:k});celebrate(SKILLS[k].n,`Has conseguido el poder ${SKILLS[k].n}. +${g.xp+g.bx} XP`,k)}else if(A.L>before)levelUp(A);else toast(g.pass?`Prueba superada: +${g.xp+g.bx} XP · ${g.dmg} de daño al jefe`:'Aún no. Tu marca queda guardada (+5 XP). Sigue con el plan.');buzz()};
   t.onclick=run;if(t2)t2.onclick=run;$('#tv').onkeydown=e=>{if(e.key==='Enter')run()}}
  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.sure){const e=S.log.find(x=>x.id===b.dataset.del);del(b.dataset.del);toast('Entrada borrada','Deshacer',()=>{if(e)put(e)})}else{b.dataset.sure=1;b.textContent='¿Seguro?'}});
- const ib=$('#invb');if(ib)ib.onclick=async()=>{if(!S.profile.code){await putProfile({...S.profile,code:newCode()})}const u=`${APP_URL}?ref=${S.profile.code}`;track('invite_share');try{if(navigator.share){await navigator.share({text:'Entrena conmigo en Gesta: tus poderes son reales.',url:u});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(u);toast('Enlace copiado')}catch(e){toast(u)}};
+ const ib=$('#invb');if(ib)ib.onclick=async()=>{if(!S.profile.code){await putProfile({...S.profile,code:newCode()})}const u=`${APP_URL}?ref=${S.profile.code}`;track('invite_share');try{if(navigator.share){await navigator.share({text:'Entrena conmigo en Kalura: tus poderes son reales.',url:u});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(u);toast('Enlace copiado')}catch(e){toast(u)}};
  const rs=$('#remh');if(rs)rs.onchange=async()=>{const v=rs.value===''?null:+rs.value;if(v!=null){try{if(window.Notification&&Notification.permission==='default')await Notification.requestPermission()}catch(e){}}putProfile({...S.profile,remH:v});toast(v==null?'Recordatorio desactivado':`Te lo recordaremos a las ${v}:00`)};
  const ex=$('#exp');if(ex)ex.onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify({v:1,profile:S.profile,log:S.log}));toast('Copia de seguridad copiada')}catch(e){toast('No se pudo copiar')}};
  const im=$('#imp');if(im)im.onclick=()=>{$('#impt').hidden=false;$('#impgo').hidden=false;$('#impt').focus()};
@@ -1046,10 +1046,10 @@ function celebrate(title,text,share){const m=$('#modal'),p=S.profile;$('#mcard')
  $('#mcard').classList.toggle('fs',!!(p&&!share&&/^Nivel/.test(title)));let used3d=false;if(p&&!share&&/^Nivel/.test(title)){const c=document.createElement('div');c.className='stage s3 cst';$('#mcard').insertBefore(c,$('#mcard').children[1]);m.classList.add('show');used3d=mount3d(c,p,derive().tier);if(used3d){H3.pose='gimnasia';H3.dirty=1}else c.remove()}
  m.classList.add('show');buzz();$('#mclose').onclick=()=>{m.classList.remove('show');if(used3d){H3.pose='idle';render()}};$('#mclose').focus();
  let card=null;if(share){shareCard(share).then(c=>{card=c;const im=$('#shimg');if(im)im.src=c.toDataURL('image/jpeg',.85)}).catch(()=>$('#shimg')?.remove())}
- const sb=$('#mshare');if(sb&&share)sb.onclick=async()=>{if(!card){toast('Preparando la imagen…');return}track('share_card',{sk:share});const blob=await new Promise(r=>card.toBlob(r,'image/png'));const f=new File([blob],'gesta-'+share+'.png',{type:'image/png'});const txt=`He conseguido el poder ${title} en Gesta. Tus poderes son reales. ${APP_URL}?ref=${S.profile.code||''}`;
+ const sb=$('#mshare');if(sb&&share)sb.onclick=async()=>{if(!card){toast('Preparando la imagen…');return}track('share_card',{sk:share});const blob=await new Promise(r=>card.toBlob(r,'image/png'));const f=new File([blob],'gesta-'+share+'.png',{type:'image/png'});const txt=`He conseguido el poder ${title} en Kalura. Tus poderes son reales. ${APP_URL}?ref=${S.profile.code||''}`;
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});return}}catch(e){if(e.name==='AbortError')return}
   try{const dl=window.claude?.use?await window.claude.use('downloads'):null;if(dl){await dl.save({filename:f.name,data:blob});toast('Imagen guardada');return}if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;document.body.appendChild(a);a.click();a.remove();toast('Imagen descargada');return}throw 0}catch(e){if(e?.code==='declined')return;try{await navigator.clipboard.writeText(txt);toast('Texto copiado para compartir')}catch(_){toast(txt)}}};
- else if(sb)sb.onclick=async()=>{const txt=`He conseguido el poder ${title} en Gesta (nivel ${derive().L}).`;try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){}try{await navigator.clipboard.writeText(txt);toast('Texto copiado para compartir')}catch(e){toast(txt)}}}
+ else if(sb)sb.onclick=async()=>{const txt=`He conseguido el poder ${title} en Kalura (nivel ${derive().L}).`;try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){}try{await navigator.clipboard.writeText(txt);toast('Texto copiado para compartir')}catch(e){toast(txt)}}}
 function levelUp(D){celebrate('Nivel '+D.L,`Ahora eres ${D.title}.${GEAR.some(g=>g[0]===D.L)?' Nuevo equipo: '+D.gear+'.':''}`)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#modal').classList.remove('show');closeSheet()}});
 $('#fab').onclick=()=>openLog();

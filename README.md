@@ -1,4 +1,4 @@
-# Gesta
+# Kalura
 
 Fitness RPG: entrena como en un juego de rol y consigue poderes reales (split, pino, dominada…) superando progresiones guiadas.
 
