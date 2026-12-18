@@ -57,14 +57,9 @@ function subdivide(ng,P,g,UV,idx,WI,WW){
   for(let k=0;k<4;k++){const q=[R[k],ev[k],fc,ev[(k+3)%4]];NI2.push(q[0],q[1],q[2],q[0],q[2],q[3])}}
  const nIdx=rg.length>65535?new Uint32Array(NI2):new Uint16Array(NI2);
  return {ng:NG,P:Q,g:Uint32Array.from(rg),UVf:Float32Array.from(ru),idx:nIdx,WI:NI,WW:NW}}
-async function buildHero(p,tier){
- const sex=p.sex==='m'?'m':'f',lod=tier==='low'?0:1,hi=lod===1&&!coarse;
- const [buf,ta,tb]=await Promise.all([fetchBin(`heroe_${sex}0.bin`),texLoad(`tex_${sex}_a${hi?'':'_1k'}.webp`),texLoad(`tex_${sex}_b${hi?'':'_1k'}.webp`)]);
- const H=parse(buf),bp=bodyParams(p);
+function bodyArrays(H,mw,lod){
  let ng=H.nGeom,nr=H.nRender;const q=H.get('pos'),lo=H.pmin,span=H.pmax.map((v,i)=>(v-lo[i])/65535);
  let P=new Float32Array(ng*3);for(let i=0;i<ng;i++)for(let k=0;k<3;k++)P[i*3+k]=lo[k]+q[i*3+k]*span[k];
- const mw={'peso+':Math.max(0,bp.peso),'peso-':Math.max(0,-bp.peso),'musc+':Math.max(0,bp.musc*2-1)*1,'musc-':Math.max(0,1-bp.musc*2)*.8};
- if(window.G3MW)Object.assign(mw,window.G3MW);
  for(const m of H.morphs){const w=mw[m.n];if(!w)continue;const d=H.get('m_'+m.n),s=w*m.s;for(let i=0;i<ng*3;i++)P[i]+=d[i]*s}
  const uvq=H.get('uv'),SI0=H.get('si'),SW0=H.get('sw');
  let g=H.get('geom'),idx=H.get('idx'),UVf=new Float32Array(nr*2);for(let i=0;i<nr*2;i++)UVf[i]=uvq[i]/65535;
@@ -78,6 +73,24 @@ async function buildHero(p,tier){
  const pos=new Float32Array(nr*3),nor=new Float32Array(nr*3),uv=new Float32Array(nr*2),si=new Uint16Array(nr*4),sw=new Float32Array(nr*4);
  for(let i=0;i<nr;i++){const j=g[i];for(let k=0;k<3;k++){pos[i*3+k]=P[j*3+k]}const nx=N[j*3],ny=N[j*3+1],nz=N[j*3+2],l=Math.hypot(nx,ny,nz)||1;nor[i*3]=nx/l;nor[i*3+1]=ny/l;nor[i*3+2]=nz/l;
   uv[i*2]=UVf[i*2];uv[i*2+1]=UVf[i*2+1];for(let k=0;k<4;k++){si[i*4+k]=WI[j*4+k];sw[i*4+k]=WW[j*4+k]}}
+ return {pos,nor,uv,si,sw,idx,P,g:Uint32Array.from(g)}}
+
+/* trabajo pesado (morphs, subdivisión, normales) en un Web Worker para no bloquear el hilo principal */
+let WK=null,WKN=0;const WKP=new Map();
+function workerSrc(){return [parse.toString(),subdivide.toString(),bodyArrays.toString(),
+ "onmessage=e=>{const {id,buf,mw,lod}=e.data;try{const A=bodyArrays(parse(buf),mw,lod);postMessage({id,A},[A.pos.buffer,A.nor.buffer,A.uv.buffer,A.si.buffer,A.sw.buffer,A.idx.buffer,A.P.buffer,A.g.buffer])}catch(err){postMessage({id,err:String(err)})}}"].join('\n')}
+function getWorker(){if(WK!==null)return WK;try{const u=URL.createObjectURL(new Blob([workerSrc()],{type:'text/javascript'}));WK=new Worker(u);
+  WK.onmessage=e=>{const p=WKP.get(e.data.id);if(!p)return;WKP.delete(e.data.id);e.data.err?p[1](new Error(e.data.err)):p[0](e.data.A)};WK.onerror=e=>{e.preventDefault&&e.preventDefault();const w=WK;WK=false;for(const [k,p] of WKP){WKP.delete(k);p[2]()}try{w.terminate()}catch(_){}}}catch(e){WK=false}return WK}
+const idle=()=>new Promise(r=>setTimeout(r,0));
+function bodyJob(buf,mw,lod){const w=getWorker();const sync=async()=>{await idle();return bodyArrays(parse(buf),mw,lod)};
+ if(!w)return sync();return new Promise((ok,ko)=>{const id=++WKN;WKP.set(id,[ok,ko,()=>sync().then(ok,ko)]);w.postMessage({id,buf:buf.slice(0),mw,lod})})}
+async function buildHero(p,tier){
+ const sex=p.sex==='m'?'m':'f',lod=tier==='low'?0:1,hi=lod===1&&!coarse;
+ const [buf,ta,tb]=await Promise.all([fetchBin(`heroe_${sex}0.bin`),texLoad(`tex_${sex}_a${hi?'':'_1k'}.webp`),texLoad(`tex_${sex}_b${hi?'':'_1k'}.webp`)]);
+ const H=parse(buf),bp=bodyParams(p);
+ const mw={'peso+':Math.max(0,bp.peso),'peso-':Math.max(0,-bp.peso),'musc+':Math.max(0,bp.musc*2-1)*1,'musc-':Math.max(0,1-bp.musc*2)*.8};
+ if(window.G3MW)Object.assign(mw,window.G3MW);
+ const A=await bodyJob(buf,mw,lod),{pos,nor,uv,si,sw,idx,P,g}=A;
  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setAttribute('normal',new T.BufferAttribute(nor,3));geo.setAttribute('uv',new T.BufferAttribute(uv,2));
  geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));geo.setAttribute('skinWeight',new T.BufferAttribute(sw,4));geo.setIndex(new T.BufferAttribute(idx,1));
  // esqueleto: reposo sin rotaciones (ejes del mundo) -> autoría de poses sencilla
@@ -208,7 +221,7 @@ function mount(el,p,tier,opts){if(!el||!init())return false;S.el=el;S.prof=p;S.t
  el.innerHTML='';el.appendChild(S.r.domElement);frame(el);S.dirty=1;
  if(key!==S.key){S.key=key;const c=CACHE.get(key);
   if(c){CACHE.delete(key);CACHE.set(key,c);setHero(c,key)}
-  else{showLoading(el,true);const my=building=buildHero(p,tier).then(g=>{CACHE.set(key,g);while(CACHE.size>2){const [k0,g0]=CACHE.entries().next().value;CACHE.delete(k0);if(g0!==S.hero)dispose(g0)}
+  else{showLoading(el,true);const my=building=buildHero(p,tier).then(async g=>{try{if(S.r.compileAsync)await S.r.compileAsync(g,S.cam,S.scene)}catch(_){}CACHE.set(key,g);while(CACHE.size>2){const [k0,g0]=CACHE.entries().next().value;CACHE.delete(k0);if(g0!==S.hero)dispose(g0)}
     if(my!==building)return;setHero(g,key);document.querySelectorAll(".g3load").forEach(x=>x.remove())}).catch(e=>{console.warn("Gesta3D",e);document.querySelectorAll(".g3load").forEach(x=>x.remove())})}}
  else if(!S.hero)showLoading(el,true);
  return true}
