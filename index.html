@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kalura fitness RPG</title>
+<meta name="description" content="Kalura: entrena como en un juego de rol. Consigue poderes reales como el split, el pino o tu primera dominada con progresiones guiadas y un héroe 3D que crece contigo.">
 <meta name="claude:search" content="App de fitness con progresión de rol: creas un héroe personalizado, eliges clase y cada entrenamiento que registras le da experiencia y atributos. Los poderes son más de 50 habilidades reales por disciplina (flexión, muscle-up, split, pino, mortal, maratón) que se consiguen superando pruebas de progresión. Incluye misiones diarias, jefe semanal, logros y rachas. Estética cálida y minimalista en crema y marrón con un avatar 3D que se puede girar, cambia de equipo al subir de nivel y adopta poses como split, pino o arabesque. Propone un plan de ejercicios para cada habilidad. Similar a un tracker de entrenamientos gamificado o un RPG de hábitos.">
 <style>@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2) format('woff2')}
 @font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-500.woff2) format('woff2')}
@@ -18,6 +19,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kalura">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kalura: entrena como en un juego de rol">
+<meta property="og:description" content="Consigue poderes reales (split, pino, dominada) con progresiones guiadas y un héroe 3D que crece contigo.">
+<meta property="og:url" content="https://rucaher-del.github.io/Gesta/">
+<meta property="og:image" content="https://rucaher-del.github.io/Gesta/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light;--bg:#fffaf5;--pan:#fffdfa;--pan2:#f6f1ec;--line:#ebe1d6;--ink:#1f100c;--mut:#7d6b5f;--red:#c2557a;--red2:#e9a3b9;--dark:#2e1e16;--cream:#fffaf5;--ok:#7d9a6c;--steel:#9c8a7d}
 *{box-sizing:border-box;min-width:0}
@@ -346,7 +355,7 @@ input[type=text],input[type=number],select,.dico,.node .st,.node.rec,.lt i{backg
 .finfo{width:24px;height:24px;min-height:24px;border-radius:50%;padding:0;margin-left:6px;font-size:12px;font-weight:700;font-style:italic;background:transparent;border:1.5px solid var(--mut);color:var(--mut);flex:none}
 .finfo{position:relative}.finfo::after{content:"";position:absolute;inset:-10px}
 .fpasos{margin:0;padding-left:20px;display:grid;gap:6px}
-</style>
+.wm{font-weight:800;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:#e9a3b9;margin:0 0 6px}</style>
 </head>
 <body>
 <div class="wrap">
@@ -884,7 +893,7 @@ function chronView(D){const a=achs(D),got=a.filter(x=>x[2]).length,L=[...S.log].
  <div class="card"><h2 class="hh">Historial</h2>${L.length?`<ul class="log mt">${L.map(e=>`<li><div>${e.kind==='trial'?`<b>${e.pass?'Prueba superada':'Intento'}: ${esc(SKILLS[e.sk]?.st[e.step]?.[0]||'')}</b> · ${esc(e.val)} ${({rep:'reps',s:'s',cm:'cm',kg:'kg',kge:'kg (máx. est.)',min:'min',km:'km',t5:'min',t10:'min',tl:'min',xh:'× hombros'})[SKILLS[e.sk]?.st[e.step]?.[1]]||''}`:`<b>${DISC[e.d]?.n||e.d}</b> · ${e.min} min · ${INT[e.int]?.[0]||''}`}<small>${new Date(e.ts).toLocaleString('es-ES',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · +${(e.xp||0)+(e.qx||0)+(e.bx||0)} XP${e.boss?' · Jefe derrotado':''}${e.note?' · '+esc(e.note):''}</small></div><button class="del" data-del="${esc(e.id)}">Borrar</button></li>`).join('')}</ul>`:'<p class="mut">Aún no hay nada. Pulsa + para registrar tu primer entrenamiento.</p>'}</div>`}
 /* ---------- Bienvenida ---------- */
 function onbView(){const s=onb.step,dots=`<div class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div>`;
- if(s===0)return `<div class="onb">${dots}<div class="card hero intro"><div class="stage s3 intro3d" id="ob3">${avatar(DEMO,1)}</div><h1 style="font-size:40px">Entrena como en un juego de rol</h1><p>Cada sesión da experiencia a tu héroe. Consigue poderes reales, como el split, el pino o tu primera dominada, superando progresiones guiadas.</p><button class="pri cream full" data-n="1">Empezar</button></div></div>`;
+ if(s===0)return `<div class="onb">${dots}<div class="card hero intro"><div class="wm" aria-label="Kalura">Kalura</div><div class="stage s3 intro3d" id="ob3">${avatar(DEMO,1)}</div><h1 style="font-size:40px">Entrena como en un juego de rol</h1><p>Cada sesión da experiencia a tu héroe. Consigue poderes reales, como el split, el pino o tu primera dominada, superando progresiones guiadas.</p><button class="pri cream full" data-n="1">Empezar</button></div></div>`;
  if(s===1)return `<div class="onb">${dots}<h1 style="font-size:28px">¿Qué quieres conseguir?</h1><div class="classes mt">${[['flexibilidad','Ser más flexible','Split, puente, contorsión'],['calistenia','Dominar mi peso','Flexiones, dominadas, planche'],['gimnasia','Moverme como un acróbata','Pino, rueda, mortal'],['fuerza','Ganar fuerza','Sentadilla, peso muerto, press'],['carrera','Correr más','5K, 10K, maratón'],['otros','Estar en forma','Plancha, comba, natación']].map(([k,n,d])=>`<button class="cls" data-goal="${k}" aria-pressed="${onb.goal===k}"><b>${n}</b><small>${d}</small></button>`).join('')}</div><button class="pri full mt" data-n="2" ${onb.goal?'':'disabled'}>Continuar</button></div>`;
  if(s===2)return `<div class="onb">${dots}<h1 style="font-size:28px">Prueba de nivel</h1><p class="mut">Dos minutos para colocarte en el árbol. Si no lo sabes, pruébalo ahora: hazlo con calma y sin forzar.</p>${TEST.map(([id,q,opts])=>`<div class="tq"><label>${q}</label><div class="seg" style="grid-template-columns:repeat(${opts.length},minmax(0,1fr))">${opts.map((o,i)=>`<button data-tq="${id}" data-v="${i}" aria-pressed="${onb.t[id]===i}">${o}</button>`).join('')}</div></div>`).join('')}<label class="mt">Días por semana que quieres entrenar</label><div class="seg" style="grid-template-columns:repeat(5,minmax(0,1fr))">${[2,3,4,5,6].map(n=>`<button data-days="${n}" aria-pressed="${onb.days===n}">${n}</button>`).join('')}</div><button class="pri full mt" data-n="3">Continuar</button><button class="back full" data-n="1">Atrás</button></div>`;
  if(s===3){const any=onb.parq.some(Boolean);return `<div class="onb">${dots}<h1 style="font-size:28px">Antes de empezar, tu salud</h1><p class="mut">Cuestionario PAR-Q. Responde con sinceridad.</p>${PARQ.map((q,i)=>`<div class="pq"><span>${q}</span><div class="seg" style="grid-template-columns:1fr 1fr;min-width:130px"><button data-pq="${i}" data-v="0" aria-pressed="${onb.parq[i]===false}">No</button><button data-pq="${i}" data-v="1" aria-pressed="${onb.parq[i]===true}">Sí</button></div></div>`).join('')}
@@ -1058,7 +1067,7 @@ $('#fab').onclick=()=>openLog();
   if(!on&&was[id]){const other=$('#'+(id==='modal'?'sheet':'modal')).classList.contains('show');if(!other&&history.state&&history.state.ov){ignorePop=true;history.back()}}was[id]=on}});
  obs.observe($('#modal'),{attributes:true,attributeFilter:['class']});obs.observe($('#sheet'),{attributes:true,attributeFilter:['class']})}
 render();
-{const ld=()=>{const t=document.createElement('script');t.src='vendor/three.min.js';t.onload=()=>{if(!$('#modal').classList.contains('show'))render();if(window.claude&&!window.__g3shim){window.__g3shim=1;const of=window.fetch.bind(window);window.fetch=(u,o)=>{const x=String(u);if(/heroe_[fm][01]\.bin(\?|$)/.test(x))return of(x.replace(/\.bin(\?|$)/,'.b64.txt$1'),o).then(r=>{if(!r.ok)return r;return r.text().then(t=>of('data:application/octet-stream;base64,'+t.trim())).then(r2=>r2.arrayBuffer()).then(b=>new Response(b,{status:200,headers:{'content-type':'application/octet-stream'}}))});return of(u,o)}}const g=document.createElement('script');g.src='3d/gesta3d.js';g.onload=()=>{if(window.Gesta3D&&Gesta3D.init()){useG3();if(!$('#modal').classList.contains('show')&&!$('#sheet').classList.contains('show'))render()}};document.head.appendChild(g)};document.head.appendChild(t)};(window.requestIdleCallback||setTimeout)(ld,{timeout:600})}
+{const ld=()=>{const t=document.createElement('script');t.src='vendor/three.min.js';t.onload=()=>{const rr=()=>{if(!$('#modal').classList.contains('show')&&!$('#sheet').classList.contains('show'))render()};if(window.claude&&!window.__g3shim){window.__g3shim=1;const of=window.fetch.bind(window);window.fetch=(u,o)=>{const x=String(u);if(/heroe_[fm][01]\.bin(\?|$)/.test(x))return of(x.replace(/\.bin(\?|$)/,'.b64.txt$1'),o).then(r=>{if(!r.ok)return r;return r.text().then(t=>of('data:application/octet-stream;base64,'+t.trim())).then(r2=>r2.arrayBuffer()).then(b=>new Response(b,{status:200,headers:{'content-type':'application/octet-stream'}}))});return of(u,o)}}const g=document.createElement('script');g.src='3d/gesta3d.js';g.onload=()=>{try{if(window.Gesta3D&&Gesta3D.init())useG3()}catch(e){}rr()};g.onerror=rr;document.head.appendChild(g)};document.head.appendChild(t)};(window.requestIdleCallback||setTimeout)(ld,{timeout:600})}
 }
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script>
