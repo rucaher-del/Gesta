@@ -177,7 +177,8 @@ function strandTex(){if(STRAND)return STRAND;const W=128,Hh=512,c=document.creat
  const g=x.getImageData(0,0,W,Hh);for(let yy=0;yy<Hh;yy++)for(let xx=0;xx<W;xx++){const e=Math.min(xx,W-1-xx)/(W*.18);if(e<1)g.data[(yy*W+xx)*4+3]*=Math.max(0,e)}x.putImageData(g,0,0);
  STRAND=new T.CanvasTexture(c);STRAND.colorSpace=T.SRGBColorSpace;STRAND.anisotropy=4;return STRAND}
 function cardMaterial(p){const c=new T.Color(HAIRC[p.hc]||HAIRC[0]).convertSRGBToLinear();
- return new T.MeshPhysicalMaterial({color:c.clone().multiplyScalar(1.35),map:strandTex(),alphaTest:.42,side:T.DoubleSide,roughness:.42,sheen:.5,sheenRoughness:.35,sheenColor:c.clone().lerp(new T.Color(1,.92,.85),.3)})}
+ const m=new T.MeshPhysicalMaterial({color:c.clone().multiplyScalar(1.3),map:strandTex(),alphaTest:.45,alphaToCoverage:!coarse,side:T.DoubleSide,roughness:.55,specularIntensity:.35,sheen:.35,sheenRoughness:.45,sheenColor:c.clone().lerp(new T.Color(1,.92,.85),.25)});
+ m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n diffuseColor.rgb*=mix(1.12,.62,smoothstep(.8,1.,vMapUv.y));')};m.customProgramCacheKey=()=>'gesta-cards2';return m}
 function addHair(grp,p,H){const hs=p.hs||'corto';if(hs==='rapado')return;const has=k=>H.extra&&H.extra.includes(k);
  const cap=hairMaterial(p);cap.color.multiplyScalar(.7);if(has('cap_recogido'))extraMesh(grp,H,'cap_recogido',cap);
  if(has('cards_'+hs)){const m=extraMesh(grp,H,'cards_'+hs,cardMaterial(p));m.castShadow=true}}
