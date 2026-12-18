@@ -85,10 +85,10 @@ const idle=()=>new Promise(r=>setTimeout(r,0));
 function bodyJob(buf,mw,lod){const w=getWorker();const sync=async()=>{await idle();return bodyArrays(parse(buf),mw,lod)};
  if(!w)return sync();return new Promise((ok,ko)=>{const id=++WKN;WKP.set(id,[ok,ko,()=>sync().then(ok,ko)]);w.postMessage({id,buf:buf.slice(0),mw,lod})})}
 async function buildHero(p,tier){
- const sex=p.sex==='m'?'m':'f',lod=tier==='low'?0:1,hi=lod===1&&!coarse;
- const [buf,ta,tb]=await Promise.all([fetchBin(`heroe_${sex}0.bin`),texLoad(`tex_${sex}_a${hi?'':'_1k'}.webp`),texLoad(`tex_${sex}_b${hi?'':'_1k'}.webp`)]);
+ const sex=p.sex==='m'?'m':'f',lod=1,hi=tier!=='low';
+ const [buf,ta,tb,tc]=await Promise.all([fetchBin(`heroe_${sex}0.bin`),texLoad(`tex_${sex}_a${hi?'':'_1k'}.webp`),texLoad(`tex_${sex}_b${hi?'':'_1k'}.webp`),texLoad(`tex_${sex}_c${hi?'':'_1k'}.webp`)]);
  const H=parse(buf),bp=bodyParams(p);
- const mw={'peso+':Math.max(0,bp.peso),'peso-':Math.max(0,-bp.peso),'musc+':Math.max(0,bp.musc*2-1)*1,'musc-':Math.max(0,1-bp.musc*2)*.8};
+ const mw={'peso+':Math.max(0,bp.peso)*1.7,'peso-':Math.max(0,-bp.peso)*1.4,'musc+':Math.max(0,bp.musc*2-1)*1.8,'musc-':Math.max(0,1-bp.musc*2)*1.2};
  if(window.G3MW)Object.assign(mw,window.G3MW);
  const A=await bodyJob(buf,mw,lod),{pos,nor,uv,si,sw,idx,P,g}=A;
  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setAttribute('normal',new T.BufferAttribute(nor,3));geo.setAttribute('uv',new T.BufferAttribute(uv,2));
@@ -97,7 +97,7 @@ async function buildHero(p,tier){
  const bones=H.bones.map(b=>{const o=new T.Bone();o.name=b.n;return o});
  H.bones.forEach((b,i)=>{const pp=b.p>=0?H.bones[b.p].x:[0,0,0];bones[i].position.set(b.x[0]-pp[0],b.x[1]-pp[1],b.x[2]-pp[2]);if(b.p>=0)bones[b.p].add(bones[i])});
  const skel=new T.Skeleton(bones);
- const mat=heroMaterial(p,ta,tb);
+ const mat=heroMaterial(p,ta,tb,tc);
  const mesh=new T.SkinnedMesh(geo,mat);mesh.castShadow=true;mesh.frustumCulled=false;
  mesh.add(bones[0]);mesh.updateMatrixWorld(true);mesh.bind(skel);
  const grp=new T.Group();grp.add(mesh);
@@ -117,28 +117,37 @@ function noiseTex(){if(NOISE)return NOISE;const n=256,a=new Float32Array(n*n);le
  const b=new Float32Array(n*n);for(let y=0;y<n;y++)for(let x=0;x<n;x++){let s=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)s+=a[((y+dy+n)%n)*n+(x+dx+n)%n]*(dx||dy?(dx&&dy?.06:.12):.28);b[y*n+x]=s}
  const d=new Uint8Array(n*n*4);for(let i=0;i<n*n;i++){const v=Math.max(0,Math.min(255,(b[i]-.5)*3.2*255+128));d[i*4]=d[i*4+1]=d[i*4+2]=v;d[i*4+3]=255}
  NOISE=new T.DataTexture(d,n,n);NOISE.wrapS=NOISE.wrapT=T.RepeatWrapping;NOISE.magFilter=T.LinearFilter;NOISE.minFilter=T.LinearMipmapLinearFilter;NOISE.generateMipmaps=true;NOISE.repeat.set(9,9);NOISE.needsUpdate=true;return NOISE}
-function heroMaterial(p,ta,tb){
+const TOPC=['#e88aa5','#7a1f17','#2f7d78','#e07a2e','#efe4d6','#22346b','#1d1512','#f2c14e'];
+const TOPS=['top','camiseta','tirantes','sin'],BOTS=['mallas','cortos'];
+function heroMaterial(p,ta,tb,tc){
  const fem=p.sex!=='m',oc=OUTFIT[p.cls]||OUTFIT.asceta,nz=noiseTex();
  const m=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.55,metalness:0,bumpMap:nz,bumpScale:(window.G3BUMP??(coarse?.12:.16)),sheen:.3,sheenRoughness:.55,sheenColor:new T.Color('#ffcfb8')});
  const lin=c=>new T.Color(c).convertSRGBToLinear();
- const U={tA:{value:ta},tB:{value:tb},tN:{value:nz},skinC:{value:lin(SKIN[p.skin]||SKIN[1])},topC:{value:lin(oc[0])},botC:{value:lin(p.suit!=null&&SUITC[p.suit]?SUITC[p.suit]:oc[1])},
+ let top=TOPS.includes(p.top)?p.top:'top';if(fem&&top==='sin')top='top';const bot=BOTS.includes(p.bot)?p.bot:(fem?'mallas':'cortos');
+ const tsel=new T.Vector4(top==='top'?1:0,top==='camiseta'?1:0,top==='tirantes'?1:0,0),bsel=new T.Vector2(bot==='mallas'?1:0,bot==='cortos'?1:0);
+ const topCol=p.topc!=null&&TOPC[p.topc]?TOPC[p.topc]:oc[0];
+ const U={tA:{value:ta},tB:{value:tb},tC:{value:tc},tN:{value:nz},tsel:{value:tsel},bsel:{value:bsel},skinC:{value:lin(SKIN[p.skin]||SKIN[1])},topC:{value:lin(topCol)},botC:{value:lin(p.suit!=null&&SUITC[p.suit]?SUITC[p.suit]:oc[1])},
   hairC:{value:lin(HAIRC[p.hc]||HAIRC[0])},buzz:{value:p.hs==='rapado'?.75:1},lipC:{value:lin(fem?'#b5626b':'#a8706a')}};
  m.userData.U=U;
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
   s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-uniform sampler2D tA,tB,tN;uniform vec3 skinC,topC,botC,hairC,lipC;uniform float buzz;varying vec2 vUv2;float gCloth;float gAO;float gSkin;`)
-  .replace('#include <map_fragment>',`{vec4 a=texture2D(tA,vUv2);vec3 b=texture2D(tB,vUv2).rgb;
+uniform sampler2D tA,tB,tC,tN;uniform vec4 tsel;uniform vec2 bsel;uniform vec3 skinC,topC,botC,hairC,lipC;uniform float buzz;varying vec2 vUv2;float gCloth;float gAO;float gSkin;float gHem;`)
+  .replace('#include <map_fragment>',`{vec4 a=texture2D(tA,vUv2);vec3 b=texture2D(tB,vUv2).rgb;vec4 cc=texture2D(tC,vUv2);
+   float mt=dot(vec4(a.r,cc.r,cc.g,0.),tsel),mb=dot(cc.ba,bsel);
    float mot=texture2D(tN,vUv2*1.3).r*.6+texture2D(tN,vUv2*3.7).r*.4;float por=texture2D(tN,vUv2*9.).r;
    vec3 sk=skinC*(0.9+0.16*mot+0.06*por);
    sk=mix(sk,lipC*(.85+.2*por),b.r*.55);sk=mix(sk,hairC*.6,b.g*.8);sk=mix(sk,hairC*(.7+.6*texture2D(tN,vec2(vUv2.x*60.,vUv2.y*14.)).r),a.a*buzz);
-   vec2 kp=vUv2*2048.;float knit=.9+.06*sin(kp.x*1.2566)+.05*sin(kp.y*.8976);
-   vec3 c=mix(sk,topC*knit,a.r);c=mix(c,botC*knit,a.g*(1.-a.r));gCloth=max(a.r,a.g);gSkin=1.-gCloth;gAO=mix(.25,1.,a.b);
+   vec2 kp=vUv2*2048.;float knit=.93+.035*sin(kp.x*1.2566)+.03*sin(kp.y*.8976)+.04*(texture2D(tN,vUv2*14.).r-.5);
+   float tm=smoothstep(.35,.65,mt),bm=smoothstep(.35,.65,mb)*(1.-tm);
+   float hemT=smoothstep(.45,.6,mt)*(1.-smoothstep(.75,.97,mt)),hemB=smoothstep(.45,.6,mb)*(1.-smoothstep(.75,.97,mb));gHem=max(hemT,hemB);
+   vec3 c=mix(sk,topC*knit,tm);c=mix(c,botC*knit,bm);c*=1.-.28*gHem;gCloth=max(tm,bm);gSkin=1.-gCloth;gAO=mix(.25,1.,a.b);
    diffuseColor.rgb=c;}`)
-  .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.5,.86,gCloth);')
-  .replace('#include <aomap_fragment>','#include <aomap_fragment>\n reflectedLight.indirectDiffuse*=gAO;reflectedLight.indirectSpecular*=gAO;reflectedLight.directDiffuse*=mix(1.,gAO,.5);')
+  .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.5,.88,gCloth);')
+  .replace('#include <aomap_fragment>','#include <aomap_fragment>\n reflectedLight.indirectDiffuse*=gAO;reflectedLight.indirectSpecular*=gAO*mix(1.,.5,gCloth);reflectedLight.directDiffuse*=mix(1.,gAO,.5);')
   .replace('#include <lights_fragment_end>','#include <lights_fragment_end>\n reflectedLight.indirectDiffuse+=gSkin*diffuseColor.rgb*vec3(.10,.03,.02)*gAO;');
-  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vUv2;').replace('#include <uv_vertex>','#include <uv_vertex>\nvUv2=uv;')};
- m.customProgramCacheKey=()=>'gesta-hero2';return m}
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vUv2;uniform sampler2D tA,tC;uniform vec4 tsel;uniform vec2 bsel;').replace('#include <uv_vertex>','#include <uv_vertex>\nvUv2=uv;')
+   .replace('#include <begin_vertex>','#include <begin_vertex>\n{vec4 a=texture2D(tA,uv);vec4 cc=texture2D(tC,uv);float mt=dot(vec4(a.r,cc.r,cc.g,0.),tsel),mb=dot(cc.ba,bsel);transformed+=objectNormal*(smoothstep(.3,.7,max(mt,mb))*.0028+smoothstep(.3,.7,mt)*.0012);}')};
+ m.customProgramCacheKey=()=>'gesta-hero3';return m}
 async function addEyes(grp,H,B){
  const P=H.get('eyeP'),UV=H.get('eyeUV'),I=H.get('eyeI');const tex=await texLoad('eye.webp');tex.colorSpace=T.SRGBColorSpace;
  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));geo.setAttribute('uv',new T.BufferAttribute(new Float32Array(UV),2));geo.setIndex(new T.BufferAttribute(new Uint16Array(I),1));geo.computeVertexNormals();
@@ -217,7 +226,7 @@ function showLoading(el,on){let d=el.querySelector('.g3load');if(on&&!d){if(!doc
   if(getComputedStyle(el).position==='static')el.style.position='relative';d=document.createElement('div');d.className='g3load';d.style.cssText='position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;color:#6b4a36';d.innerHTML=SIL;el.appendChild(d)}
  else if(!on&&d)d.remove()}
 function setHero(g,key){if(S.hero===g)return;if(S.hero)S.scene.remove(S.hero);S.hero=g;S.scene.add(g);S.from=null;S.blend=1;applyPoseNow();S.dirty=1}
-function mount(el,p,tier,opts){if(!el||!init())return false;S.el=el;S.prof=p;S.tier=tier;const key=JSON.stringify([p.sex,p.skin,p.hs,p.hc,p.h,p.w,p.cls,p.eye,p.suit,p.acc,p.mus,tier]);
+function mount(el,p,tier,opts){if(!el||!init())return false;S.el=el;S.prof=p;S.tier=tier;const key=JSON.stringify([p.sex,p.skin,p.hs,p.hc,p.h,p.w,p.cls,p.eye,p.suit,p.acc,p.mus,p.top,p.bot,p.topc,tier]);
  el.innerHTML='';el.appendChild(S.r.domElement);frame(el);S.dirty=1;
  if(key!==S.key){S.key=key;const c=CACHE.get(key);
   if(c){CACHE.delete(key);CACHE.set(key,c);setHero(c,key)}
@@ -428,5 +437,5 @@ function tick(t){const h=S.hero;if(!h)return;t=S.tt!=null?S.tt:t;h.rotation.y=S.
  if(S.blend<1&&S.from){S.blend=Math.min(1,(t-S.blendT0)/900);setQ(h,blendQ(S.from,tgt,ease(S.blend)))}else{S.blend=1;setQ(h,tgt)}
  ground(h,null,0)}
 function applyPoseNow(){S.from=null;S.blend=1;fitCam()}
-window.Gesta3D={mount,init,S,_buildHero:buildHero,setPose,playDemo,stopDemo,demoFor,DEMOS,POSES:PZ,OPTIONS:{mus:[0,1],eye:EYEC.length,suit:SUITC.length,acc:['nada','cinta','gafas'],hs:['corto','largo','recogido','rapado']},_at:t=>{S.tt=t*1000;if(S.demo)S.demo.t0=0;tick(S.tt)}};
+window.Gesta3D={mount,init,S,_buildHero:buildHero,setPose,playDemo,stopDemo,demoFor,DEMOS,POSES:PZ,OPTIONS:{top:TOPS,bot:BOTS,topc:TOPC,mus:[0,1],eye:EYEC.length,suit:SUITC.length,acc:['nada','cinta','gafas'],hs:['corto','largo','recogido','rapado']},_at:t=>{S.tt=t*1000;if(S.demo)S.demo.t0=0;tick(S.tt)}};
 })();
