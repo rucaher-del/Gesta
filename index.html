@@ -396,7 +396,7 @@ const BOSSES=[['El Coloso de Ceniza',360],['La Bruja del Pantano',420],['El Wyrm
 const EYEC=['#5a3420','#2f6a8a','#4f7a3a','#6b6f73','#1f1410'],SUITC=['#22346b','#7a1f3d','#1f5a4a','#3a2418','#c2557a','#5b3d8a'],TOPC=['#e88aa5','#7a1f17','#2f7d78','#e07a2e','#efe4d6','#22346b','#1d1512','#f2c14e'],TOPN={top:'Top deportivo',camiseta:'Camiseta',tirantes:'Tirantes',maillot:'Maillot de gimnasia',sin:'Sin camiseta'},BOTN={mallas:'Mallas',cortos:'Cortos'},topOpts=sex=>Object.keys(TOPN).filter(k=>k!=='sin'||sex==='m'),topOf=d=>topOpts(d.sex).includes(d.top)?d.top:(d.sex==='m'?'camiseta':'top'),HEADB=[['nada','Nada'],['cinta','Cinta deportiva'],['gafas','Gafas']];
 const SKIN=['#f1d3b8','#e0b48f','#c08a62','#8d5a3b','#5a3826'];
 const HAIRC=['#1d1512','#4a2c1a','#8a5a2b','#c9a15c','#b8b1a6','#7a1f17'];
-const HAIRS=[['corto','Corto'],['largo','Largo'],['recogido','Recogido'],['rapado','Rapado']];
+const HAIRS=[['corto','Corto'],['largo','Largo'],['recogido','Coleta'],['rapado','Rapado']];
 
 /* ---------- Utilidades ---------- */
 const $=s=>document.querySelector(s);
@@ -1069,7 +1069,7 @@ $('#fab').onclick=()=>openLog();
   if(!on&&was[id]){const other=$('#'+(id==='modal'?'sheet':'modal')).classList.contains('show');if(!other&&history.state&&history.state.ov){ignorePop=true;history.back()}}was[id]=on}});
  obs.observe($('#modal'),{attributes:true,attributeFilter:['class']});obs.observe($('#sheet'),{attributes:true,attributeFilter:['class']})}
 render();
-{const ld=()=>{const t=document.createElement('script');t.src='vendor/three.min.js';t.onload=()=>{const rr=()=>{if(!$('#modal').classList.contains('show')&&!$('#sheet').classList.contains('show'))render()};if(window.claude&&!window.__g3shim){window.__g3shim=1;const of=window.fetch.bind(window);window.fetch=(u,o)=>{const x=String(u);if(/heroe_[fm][01]\.bin(\?|$)/.test(x))return of(x.replace(/\.bin(\?|$)/,'.b64.txt$1'),o).then(r=>{if(!r.ok)return r;return r.text().then(t=>of('data:application/octet-stream;base64,'+t.trim())).then(r2=>r2.arrayBuffer()).then(b=>new Response(b,{status:200,headers:{'content-type':'application/octet-stream'}}))});return of(u,o)}}const g=document.createElement('script');g.src='3d/gesta3d.js';g.onload=()=>{try{if(window.Gesta3D&&Gesta3D.init())useG3()}catch(e){}rr()};g.onerror=rr;document.head.appendChild(g)};document.head.appendChild(t)};(window.requestIdleCallback||setTimeout)(ld,{timeout:600})}
+{const ld=()=>{const t=document.createElement('script');t.src='vendor/three.min.js';t.onload=()=>{const rr=()=>{if(!$('#modal').classList.contains('show')&&!$('#sheet').classList.contains('show'))render()};if(window.claude&&!window.__g3shim){window.__g3shim=1;const of=window.fetch.bind(window);window.fetch=(u,o)=>{const x=String(u);if(/heroe_[fm][012]\.bin(\?|$)/.test(x))return of(x.replace(/\.bin(\?|$)/,'.b64.txt$1'),o).then(r=>{if(!r.ok)return r;return r.text().then(t=>of('data:application/octet-stream;base64,'+t.trim())).then(r2=>r2.arrayBuffer()).then(b=>new Response(b,{status:200,headers:{'content-type':'application/octet-stream'}}))});return of(u,o)}}const g=document.createElement('script');g.src='3d/gesta3d.js';g.onload=()=>{try{if(window.Gesta3D&&Gesta3D.init())useG3()}catch(e){}rr()};g.onerror=rr;document.head.appendChild(g)};document.head.appendChild(t)};(window.requestIdleCallback||setTimeout)(ld,{timeout:600})}
 }
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script>
