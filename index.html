@@ -393,7 +393,7 @@ const LIA={"sentir":{"bien":"Así se gana rango. Sigue igual y respira largo al 
 const TITLES=[[1,'Iniciado'],[3,'Aspirante'],[5,'Escudero'],[8,'Templado'],[12,'Veterano'],[16,'Campeón'],[20,'Señor de la guerra'],[30,'Leyenda']];
 const GEAR=[[1,'Jubón de lino'],[5,'Armadura de cuero'],[10,'Cota de malla'],[20,'Placas de la leyenda']];
 const BOSSES=[['El Coloso de Ceniza',360],['La Bruja del Pantano',420],['El Wyrm de Hueso',480],['El Caballero Hueco',540]];
-const EYEC=['#5a3420','#2f6a8a','#4f7a3a','#6b6f73','#1f1410'],SUITC=['#22346b','#7a1f3d','#1f5a4a','#3a2418','#c2557a','#5b3d8a'],TOPC=['#e88aa5','#7a1f17','#2f7d78','#e07a2e','#efe4d6','#22346b','#1d1512','#f2c14e'],TOPN={top:'Top deportivo',camiseta:'Camiseta',tirantes:'Tirantes',sin:'Sin camiseta'},BOTN={mallas:'Mallas',cortos:'Cortos'},topOpts=sex=>Object.keys(TOPN).filter(k=>k!=='sin'||sex==='m'),topOf=d=>topOpts(d.sex).includes(d.top)?d.top:(d.sex==='m'?'camiseta':'top'),HEADB=[['nada','Nada'],['cinta','Cinta deportiva'],['gafas','Gafas']];
+const EYEC=['#5a3420','#2f6a8a','#4f7a3a','#6b6f73','#1f1410'],SUITC=['#22346b','#7a1f3d','#1f5a4a','#3a2418','#c2557a','#5b3d8a'],TOPC=['#e88aa5','#7a1f17','#2f7d78','#e07a2e','#efe4d6','#22346b','#1d1512','#f2c14e'],TOPN={top:'Top deportivo',camiseta:'Camiseta',tirantes:'Tirantes',maillot:'Maillot de gimnasia',sin:'Sin camiseta'},BOTN={mallas:'Mallas',cortos:'Cortos'},topOpts=sex=>Object.keys(TOPN).filter(k=>k!=='sin'||sex==='m'),topOf=d=>topOpts(d.sex).includes(d.top)?d.top:(d.sex==='m'?'camiseta':'top'),HEADB=[['nada','Nada'],['cinta','Cinta deportiva'],['gafas','Gafas']];
 const SKIN=['#f1d3b8','#e0b48f','#c08a62','#8d5a3b','#5a3826'];
 const HAIRC=['#1d1512','#4a2c1a','#8a5a2b','#c9a15c','#b8b1a6','#7a1f17'];
 const HAIRS=[['corto','Corto'],['largo','Largo'],['recogido','Recogido'],['rapado','Rapado']];
@@ -794,7 +794,7 @@ async function shareCard(k){const p=S.profile,D=derive(),c=document.createElemen
   const old=H3.pose,oy=H3.rotY;if(mount3d(tmp,p,D.tier)){H3.pose=POSE_OF[SKILLS[k].d]||'idle';H3.rotY=.5;for(let i=0;i<120;i++)h3Tick();H3.r.render(H3.scene,H3.cam);g.drawImage(H3.r.domElement,0,0,H3.r.domElement.width,H3.r.domElement.height,90,260,900,1200)}
   H3.pose=old;H3.rotY=oy;tmp.remove();H3.dirty=1}}catch(e){}
  const F=(w,z)=>`${w} ${z}px Inter, system-ui, sans-serif`;g.textAlign='center';
- g.fillStyle='#e9a3b9';g.font=F(700,40);g.fillText('GESTA',540,150);
+ g.fillStyle='#e9a3b9';g.font=F(700,40);g.fillText('KALURA',540,150);
  g.fillStyle='#c9b6a6';g.font=F(500,46);g.fillText(`${p.name} ha conseguido el poder`,540,1530);
  g.fillStyle='#fffaf5';let z=120;g.font=F(700,z);while(g.measureText(SKILLS[k].n).width>960&&z>60){z-=6;g.font=F(700,z)}g.fillText(SKILLS[k].n,540,1660);
  const first=S.log.find(e=>e.sk===k),dd=Math.max(1,Math.round((Date.now()-(first?.ts||p.created||Date.now()))/864e5));
@@ -1057,7 +1057,7 @@ function celebrate(title,text,share){const m=$('#modal'),p=S.profile;$('#mcard')
  $('#mcard').classList.toggle('fs',!!(p&&!share&&/^Nivel/.test(title)));let used3d=false;if(p&&!share&&/^Nivel/.test(title)){const c=document.createElement('div');c.className='stage s3 cst';$('#mcard').insertBefore(c,$('#mcard').children[1]);m.classList.add('show');used3d=mount3d(c,p,derive().tier);if(used3d){H3.pose='gimnasia';H3.dirty=1}else c.remove()}
  m.classList.add('show');buzz();$('#mclose').onclick=()=>{m.classList.remove('show');if(used3d){H3.pose='idle';render()}};$('#mclose').focus();
  let card=null;if(share){shareCard(share).then(c=>{card=c;const im=$('#shimg');if(im)im.src=c.toDataURL('image/jpeg',.85)}).catch(()=>$('#shimg')?.remove())}
- const sb=$('#mshare');if(sb&&share)sb.onclick=async()=>{if(!card){toast('Preparando la imagen…');return}track('share_card',{sk:share});const blob=await new Promise(r=>card.toBlob(r,'image/png'));const f=new File([blob],'gesta-'+share+'.png',{type:'image/png'});const txt=`He conseguido el poder ${title} en Kalura. Tus poderes son reales. ${APP_URL}?ref=${S.profile.code||''}`;
+ const sb=$('#mshare');if(sb&&share)sb.onclick=async()=>{if(!card){toast('Preparando la imagen…');return}track('share_card',{sk:share});const blob=await new Promise(r=>card.toBlob(r,'image/png'));const f=new File([blob],'kalura-'+share+'.png',{type:'image/png'});const txt=`He conseguido el poder ${title} en Kalura. Tus poderes son reales. ${APP_URL}?ref=${S.profile.code||''}`;
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});return}}catch(e){if(e.name==='AbortError')return}
   try{const dl=window.claude?.use?await window.claude.use('downloads'):null;if(dl){await dl.save({filename:f.name,data:blob});toast('Imagen guardada');return}if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;document.body.appendChild(a);a.click();a.remove();toast('Imagen descargada');return}throw 0}catch(e){if(e?.code==='declined')return;try{await navigator.clipboard.writeText(txt);toast('Texto copiado para compartir')}catch(_){toast(txt)}}};
  else if(sb)sb.onclick=async()=>{const txt=`He conseguido el poder ${title} en Kalura (nivel ${derive().L}).`;try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){}try{await navigator.clipboard.writeText(txt);toast('Texto copiado para compartir')}catch(e){toast(txt)}}}
