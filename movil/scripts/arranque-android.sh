@@ -5,11 +5,12 @@ trap 'echo "::error::Falla en la línea $LINENO: $BASH_COMMAND"' ERR
 cd "$(dirname "$0")/.."
 mkdir -p arranque
 SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
+export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
 IMG='system-images;android-36;google_apis;x86_64'
 sudo chmod 666 /dev/kvm
 (set +o pipefail; yes | "$SDK/sdkmanager" "$IMG" emulator platform-tools >/dev/null) # yes acaba siempre con SIGPIPE
 echo no | "$SDK/avdmanager" create avd -n kalura -k "$IMG" -d pixel_7 --force
-"$ANDROID_HOME/emulator/emulator" -avd kalura -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect >arranque/emulador.log 2>&1 &
+emulator -avd kalura -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect >arranque/emulador.log 2>&1 &
 trap 'adb emu kill || true' EXIT
 timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
