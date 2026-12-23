@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Instala la app en un simulador de iPhone, la abre y falla si se cierra.
 set -euo pipefail
+trap 'echo "::error::Falla en la línea $LINENO: $BASH_COMMAND"' ERR
 cd "$(dirname "$0")/.."
 mkdir -p arranque
 ID=$(xcrun simctl list devices available -j | python3 -c "
