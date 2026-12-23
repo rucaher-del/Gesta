@@ -1,0 +1,12 @@
+{
+  "appId": "com.kalurafit.app",
+  "appName": "Kalura",
+  "webDir": "www",
+  "backgroundColor": "#fffaf5",
+  "ios": { "contentInset": "never", "scrollEnabled": true },
+  "plugins": {
+    "SystemBars": { "insetsHandling": "native", "initialViewportFitValueHint": "cover" },
+    "SplashScreen": { "launchShowDuration": 2500, "launchFadeOutDuration": 200, "backgroundColor": "#fffaf5" },
+    "LocalNotifications": { "smallIcon": "ic_stat_kalura", "iconColor": "#a3416a" }
+  }
+}
