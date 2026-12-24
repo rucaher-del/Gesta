@@ -1,5 +1,5 @@
 /* Kalura · combates contra jefes. Usa el THREE global (r158) y el renderizador y el héroe de Gesta3D.
-   API: Jefes.lista(id) · precarga(id) · abrir(el,{id,perfil,hp,modo}) · golpe({pat,fuerza,hp,cae}) · libera() · pausa(b) · suelta() · toma(el,perfil) · cerrar()
+   API: Jefes.lista(id) · precarga(id) · abrir(el,{id,perfil,hp,modo,aire}) · golpe({pat,fuerza,hp,cae}) · libera() · pausa(b) · suelta() · toma(el,perfil,aire) · cerrar()
    Mientras está abierto, window.G3STOP detiene el bucle de Gesta3D; al cerrar todo vuelve a su sitio.
    Los jefes se esculpen y hornean con las fuentes de gesta/jefes/fuente (ver LEEME.md). */
 (function(){
@@ -151,9 +151,19 @@ const Z0=[0,0,0];
 /* ---------- cámara ---------- */
 const PL={ // [posición, mira]; se ajustan a la proporción del recuadro
  base:[[1.55,1.62,6.35],[-.16,1.62,0]],lado:[[4.0,1.15,2.5],[-.1,1.45,.75]],bajo:[[1.55,.38,3.9],[-.2,1.85,0]],lado2:[[-3.7,1.5,2.7],[.1,1.45,.7]],alto:[[1.9,3.5,4.5],[0,1.2,.4]],jefe:[[.9,1.35,4.9],[0,1.85,0]],cara:[[.55,2.15,2.6],[0,2.35,.2]],fin:[[1.5,.95,6.4],[0,1.55,.6]],gloria:[[.75,1.0,5.3],[0,1.12,1.5]]};
-function camara(dt,t){const c=E.cam,el=S.r.domElement,w=el.clientWidth||1,h=el.clientHeight||1,as=w/h;const p=PL[E.pl]||PL.base,k=as<.62?(E.pl==='jefe'?1.5:1.24):as<.8?1.10:as<1.05?1.0:1.10;const a=E.va||(E.va={p:new T.Vector3(),m:new T.Vector3(),n:0});
- const P=X1.set(...p[0]),M=X2.set(...p[1]);P.sub(M).multiplyScalar(E.pl==='base'||E.pl==='jefe'||E.pl==='fin'?k:as>1.05?1.42:Math.min(1.1,k)).add(M);if(as>1.05&&E.pl!=='gloria'&&E.pl!=='cara'){M.y+=.30;P.y+=.12}if(as<.62){const b=E.pl==='gloria'?.62:E.pl==='jefe'?.66:.42;M.y-=b;P.y=Math.max(.35,P.y-b*.55)}
- if(E.modo==='ficha'||E.gira){const r=E.gira||0,x=P.x-M.x,z=P.z-M.z;P.x=M.x+x*Math.cos(r)+z*Math.sin(r);P.z=M.z-x*Math.sin(r)+z*Math.cos(r)}
+/* Caja del jefe en reposo, medida sobre la malla ya articulada. */
+function caja(e){const m=e.J.m,n=m.geometry.attributes.position.count,b=new T.Box3(),v=new T.Vector3();e.sc.updateMatrixWorld(true);m.skeleton.update();for(let i=0;i<n;i+=23)b.expandByPoint(m.getVertexPosition(i,v).applyMatrix4(m.matrixWorld));return b}
+/* Aleja y centra la cámara lo justo para que jefe y héroe quepan en la parte libre del recuadro (aire = px tapados arriba y abajo). */
+function encuadra(P,M,as,h){const b=E.caja,d=X3.copy(P).sub(M).normalize(),R=E_.r||(E_.r=new T.Vector3()),U=E_.u||(E_.u=new T.Vector3()),q=E_.p||(E_.p=new T.Vector3());R.set(d.z,0,-d.x).normalize();U.crossVectors(d,R);
+ const tn=Math.tan(19*Math.PI/180),[ar,ab]=E.aire||[0,0],f=E.modo==='ficha',tt=tn*(1-2*Math.min(.4,ar/h+.035)),tb=-tn*(1-2*Math.min(.6,ab/h+.01)),tx=tn*as*.97;let xa=-1e9,xb=1e9,ya=-1e9,yb=1e9;
+ const mete=(x,y,z)=>{q.set(x,y,z);const u=q.dot(R),v=q.dot(U),w=q.dot(d);xa=Math.max(xa,u+tx*w);xb=Math.min(xb,u-tx*w);ya=Math.max(ya,v+tt*w);yb=Math.min(yb,v+tb*w)};
+ const y0=f?.45:.1,my=b.max.y+.06,z=(b.min.z+b.max.z)/2,an=as<.8?(f?.74:.88):1;for(const x of[b.min.x*an,b.max.x*an])for(const y of[y0,my])mete(x,y,z);if(E.modo!=='solo')for(const x of[-.32,.32])for(const y of[f?.75:.05,1.75])mete(x+HX-(f?.2:0),y,HZ+(f?.9:0));
+ const D=Math.max((xa-xb)/(2*tx),(ya-yb)/(tt-tb)),cx=(xa+xb)/2,ks=f?.9:.5,cy=(ya-tt*D)*ks+(yb-tb*D)*(1-ks);M.set(0,0,0).addScaledVector(R,cx).addScaledVector(U,cy);P.copy(M).addScaledVector(d,D);if(P.y<.3){M.y+=.3-P.y;P.y=.3}}
+const AUTO={base:1,jefe:1,fin:1};
+function camara(dt,t){const c=E.cam,el=S.r.domElement,w=el.clientWidth||1,h=el.clientHeight||1,as=w/h;const p=PL[E.pl]||PL.base,k=as<.62?1.24:as<.8?1.10:as<1.05?1.0:1.10;const a=E.va||(E.va={p:new T.Vector3(),m:new T.Vector3(),n:0});
+ const P=X1.set(...p[0]),M=X2.set(...p[1]),r=E.gira||0;if(!AUTO[E.pl]){P.sub(M).multiplyScalar(as>1.05?1.42:Math.min(1.1,k)).add(M);if(as>1.05&&E.pl!=='gloria'&&E.pl!=='cara'){M.y+=.30;P.y+=.12}if(as<.62){const b=E.pl==='gloria'?.62:.42;M.y-=b;P.y=Math.max(.35,P.y-b*.55)}}
+ if(r){const x=P.x-M.x,z=P.z-M.z;P.x=M.x+x*Math.cos(r)+z*Math.sin(r);P.z=M.z-x*Math.sin(r)+z*Math.cos(r)}
+ if(AUTO[E.pl])encuadra(P,M,as,h);
  if(!calma()){P.x+=.10*Math.sin(t*.31);P.y+=.05*Math.sin(t*.47)}
  const f=a.n?1-Math.exp(-dt*(E.cv||3.2)):1;a.n=1;a.p.lerp(P,f);a.m.lerp(M,f);c.position.copy(a.p);if(E.sac>.001&&!calma()){const s=E.sac;c.position.x+=s*Math.sin(t*61)*.06;c.position.y+=s*Math.sin(t*73+1)*.07;E.sac*=Math.exp(-6.5*dt)}
  c.lookAt(a.m);const fv=E.pl==='cara'?34:38;if(c.aspect!==as||c.fov!==fv){c.aspect=as;c.fov=fv;c.updateProjectionMatrix()}
@@ -194,41 +204,41 @@ function paso(now,real){const e=E;real=Math.min(.05,real);let dt=real*(e.lento??
  animaJefe(t,dt);const lat=.85+.15*Math.sin(t*2.1);e.pt.intensity=(e.F.pt+u.uF.value*9+(e.libT!=null?5*Math.sin(Math.PI*cl(e.libT/2.6)):0))*lat*e.F.glow;for(const [m,a] of e.halo){m.material.opacity=a*lat*(e.furia?1.3:1)*(e.libT!=null?Math.max(0,1-e.libT/1.6):e.caido?.6:1)}
  if(e.libT!=null){e.libT+=dt;const k=cl(e.libT/2.6);u.uD.value=lerp(-.04,1.12,k);if(k<.96)for(let i=0;i<5;i++){const c=C1().set(Math.random()<.5?e.F.luz2:'#ffd3df');e.pa.suelta({x:R(.7),y:lerp(3,.3,k)+R(.35),z:e.F.z+R(.5),vx:R(.4),vy:.7+Math.random()*1.4,vz:R(.4),fr:.4,v:1.2+Math.random()*1.2,s0:.05+.05*Math.random(),s1:.01,r:c.r*2,gg:c.g*2,b:c.b*2})}if(k>.55)e.J.m.castShadow=false;if(k>=1)e.J.m.visible=false}
  // héroe
- if(meteHeroe()&&e.modo!=='ficha'){if(!S.demo||S.demo!==e.O[e.hk]||e.O.hero!==S.hero){const ht=e.ht;heroe(e.hk||'guardia');e.ht=ht||0}
-  e.ht+=dt;const D=S.demo;let c=e.ht;if(e.hk!=='guardia')c=Math.min(c,D.dur-.001);let z=HZ,x=HX;if(e.hz){const h=e.hz,q=e.ht;if(h.esq){z=HZ+.55*ss(.12,.45,q)*(1-ss(.85,1.4,q))}else{const k=ss(.05,h.ida,q)*(1-ss(h.hit+.32,h.fin-.05,q));z=HZ-h.av*k+(h.av>1.3?0:0);x=lerp(HX,-.05,k)}}
+ if(meteHeroe()&&e.modo!=='solo'){if(!S.demo||S.demo!==e.O[e.hk]||e.O.hero!==S.hero){const ht=e.ht;heroe(e.hk||'guardia');e.ht=ht||0}
+  e.ht+=dt;const D=S.demo;let c=e.ht;if(e.hk!=='guardia')c=Math.min(c,D.dur-.001);const f=e.modo==='ficha';let z=HZ+(f?.9:0),x=HX-(f?.2:0);if(e.hz){const h=e.hz,q=e.ht;if(h.esq){z=HZ+.55*ss(.12,.45,q)*(1-ss(.85,1.4,q))}else{const k=ss(.05,h.ida,q)*(1-ss(h.hit+.32,h.fin-.05,q));z=HZ-h.av*k+(h.av>1.3?0:0);x=lerp(HX,-.05,k)}}
   if(e.vic){const k=ss(0,.9,e.t-e.vic);x=lerp(HX,0,k);z=lerp(HZ,1.5,k)}
-  e.hh.position.set(x,0,z);e.hh.rotation.y=e.vic?Math.PI*(1-.82*ss(.2,1.2,e.t-e.vic)):Math.PI+.10;S.rotY=0;S.fitPending=0;S.ctr=[0,0];S.scene=e.sc;S.cam=e.cam;S.clock=c*1000;e.hh.visible=true;if(G._tick)G._tick(now)}else e.hh.visible=e.modo!=='ficha'&&!!S.hero;
+  e.hh.position.set(x,0,z);e.hh.rotation.y=e.vic?Math.PI*(1-.82*ss(.2,1.2,e.t-e.vic)):Math.PI+.10;S.rotY=0;S.fitPending=0;S.ctr=[0,0];S.scene=e.sc;S.cam=e.cam;S.clock=c*1000;e.hh.visible=true;if(G._tick)G._tick(now)}else e.hh.visible=e.modo!=='solo'&&!!S.hero;
  e.sc.updateMatrixWorld();if(e.pi)u.uP.value.copy(e.pi).applyMatrix4(e.cam.matrixWorldInverse);estela(dt);
  if(e.ondaT!=null){e.ondaT+=dt;const k=e.ondaT/.75;e.onda.visible=k<1;if(k<1){e.onda.scale.setScalar(.3+3.2*e.ondaF*(1-Math.pow(1-k,2.4)));e.onda.material.opacity=.55*(1-k)}else e.ondaT=null}else e.onda.visible=false;
  if(e.desT!=null){e.desT+=dt+real*.3;const k=e.desT/.22;e.des.visible=k<1;if(k<1){e.des.scale.setScalar(e.desF*(1.1+1.6*k));e.des.material.opacity=1-k}else e.desT=null}else e.des.visible=false;
  for(let i=e.RO.length-1;i>=0;i--){const q=e.RO[i];q.t+=dt;q.v.y-=9*dt;q.p.addScaledVector(q.v,dt);if(q.p.y<q.s*.6){q.p.y=q.s*.6;q.v.multiplyScalar(.35);q.v.y=Math.abs(q.v.y)*.6;q.w*=.5}q.r.x+=q.w*dt;if(q.t>3.2)e.RO.splice(i,1)}
  const M=E_.m4||(E_.m4=new T.Matrix4()),Qn=E_.q||(E_.q=new T.Quaternion()),Sc=E_.s||(E_.s=new T.Vector3());e.ro.count=e.RO.length;e.RO.forEach((q,i)=>{Sc.set(q.s,q.s*.75,q.s*1.2).multiplyScalar(q.t>2.6?Math.max(0,(3.2-q.t)/.6):1);e.ro.setMatrixAt(i,M.compose(q.p,Qn.setFromEuler(q.r),Sc))});e.ro.instanceMatrix.needsUpdate=true;
  if(!calma())ambiente(dt);e.pa.paso(dt);e.hu.paso(dt);camara(real,t);
- if(!e.ocup&&!e.caido&&e.modo==='combate'&&!calma()&&t>e.sig){e.sig=t+9+Math.random()*5;Math.random()<.35?clip('ruge'):ataqueJefe()}
- if(G._tick||e.modo==='ficha'||!S.hero)S.r.render(e.sc,e.cam);else G._at(S.clock/1000)}
+ if(!e.ocup&&!e.caido&&e.modo!=='solo'&&!calma()&&t>e.sig){e.sig=t+9+Math.random()*5;e.modo==='ficha'||Math.random()<.35?clip('ruge'):ataqueJefe()}
+ if(G._tick||e.modo==='solo'||!S.hero)S.r.render(e.sc,e.cam);else G._at(S.clock/1000)}
 function bucle(now){if(!E)return;E.raf=requestAnimationFrame(bucle);if(document.hidden||E.quieto||window.CBSTOP){E.ult=now;return}
  // en espera basta con 30 imágenes por segundo: menos calor y batería
  const tranq=!E.ocup&&!E.cola.length&&E.libT==null&&E.jc==null;if(tranq&&now-E.ult<30)return;const d=(now-E.ult)/1000;E.ult=now;if(!tranq&&d<.25){E.nf++;if(d>.036)E.lentos++;if(E.nf>=40){if(E.lentos>24&&!E.pr&&S.r.getPixelRatio()>1){E.pr0=S.r.getPixelRatio();E.pr=Math.max(1,E.pr0*.66);S.r.setPixelRatio(E.pr);const el=S.el;S.r.setSize(el.clientWidth,el.clientHeight,false)}E.nf=E.lentos=0}}paso(now,d)}
 function desecha(e){e.sc.traverse(o=>{if(o.parent&&hijoDe(o,e.hh))return;if(o.geometry)o.geometry.dispose();const m=o.material;if(m)(Array.isArray(m)?m:[m]).forEach(x=>x.dispose())});e.sc.environment&&e.sc.environment.dispose();e.J.m.skeleton.dispose();e.k.shadow.map&&e.k.shadow.map.dispose()}
 const hijoDe=(o,p)=>{while(o){if(o===p)return true;o=o.parent}return false};
-function coge(){const e=E,c=S.r.domElement;e.prev={scene:S.scene,cam:S.cam};let x0=null;e.dn=v=>{x0=[v.clientX,e.gira]};e.mv=v=>{if(x0){e.gira=x0[1]-(v.clientX-x0[0])*.008;if(e.modo!=='ficha')e.gira=cl(e.gira,-.9,.9)}};e.upp=()=>{x0=null};
+function coge(){const e=E,c=S.r.domElement;e.prev={scene:S.scene,cam:S.cam};let x0=null;e.dn=v=>{x0=[v.clientX,e.gira]};e.mv=v=>{if(x0){e.gira=x0[1]-(v.clientX-x0[0])*.008;if(e.modo!=='solo')e.gira=cl(e.gira,-.9,.9)}};e.upp=()=>{x0=null};
  c.addEventListener('pointerdown',e.dn);c.addEventListener('pointermove',e.mv);c.addEventListener('pointerup',e.upp);c.addEventListener('pointercancel',e.upp);
- window.G3STOP=true;Jefes.activo=true;e.quieto=false;e.va=null;e.ult=performance.now();if(e.pr)S.r.setPixelRatio(e.pr);paso(performance.now(),.001);if(E===e)e.raf=requestAnimationFrame(bucle)}
+ window.G3STOP=true;Jefes.activo=true;e.quieto=false;e.va=null;if(!e.caja){animaJefe(0,.001);e.caja=caja(e)}e.ult=performance.now();if(e.pr)S.r.setPixelRatio(e.pr);paso(performance.now(),.001);if(E===e)e.raf=requestAnimationFrame(bucle)}
 function deja(){const e=E,c=S.r.domElement;cancelAnimationFrame(e.raf);c.removeEventListener('pointerdown',e.dn);c.removeEventListener('pointermove',e.mv);c.removeEventListener('pointerup',e.upp);c.removeEventListener('pointercancel',e.upp);if(e.pr)S.r.setPixelRatio(e.pr0);
  S.scene=e.prev.scene;S.cam=e.prev.cam;if(S.hero)S.scene.add(S.hero);S.blob.forEach(b=>S.scene.add(b));S.demo=null;S.rot0=null;S.rotY=.35;S.static=null;S.drag=null;S.now=null;Jefes.activo=false;window.G3STOP=false;G.setPose('idle');S.fitPending=1;S.dirty=1}
 /* ---------- API ---------- */
 const Jefes=window.Jefes={activo:false,JEFES,
  lista:id=>!!JEFES[id],
  precarga(id){T=window.THREE;return JEFES[id]&&T?carga(id).then(()=>true,()=>false):Promise.resolve(false)},
- /* el: recuadro; modo: 'combate' (héroe y jefe) o 'ficha' (solo el jefe, se gira con el dedo) */
- async abrir(el,{id,perfil,hp=1,modo='combate',entra=false}={}){T=window.THREE;G=window.Gesta3D;if(!T||!G||!JEFES[id])return false;const turno=Jefes._t=(Jefes._t||0)+1;let d;try{d=await carga(id)}catch(e){console.warn('Jefes',e);return false}if(turno!==Jefes._t||!el.isConnected)return false;
+ /* el: recuadro; modo: 'combate', 'ficha' (héroe en guardia ante el jefe, sin golpes) o 'solo' (jefe sin héroe, para retratos); aire: [px tapados arriba, px tapados abajo] */
+ async abrir(el,{id,perfil,hp=1,modo='combate',entra=false,aire}={}){T=window.THREE;G=window.Gesta3D;if(!T||!G||!JEFES[id])return false;const turno=Jefes._t=(Jefes._t||0)+1;let d;try{d=await carga(id)}catch(e){console.warn('Jefes',e);return false}if(turno!==Jefes._t||!el.isConnected)return false;
   if(E)Jefes.cerrar(true);S=G.S;if(!G.mount(el,perfil||S.prof||{},'low'))return false;X1=X1||new T.Vector3();X2=X2||new T.Vector3();X3=X3||new T.Vector3();
   const e=monta(id,d);try{if(S.r.compileAsync)await Promise.race([S.r.compileAsync(e.sc,e.cam),new Promise(r=>setTimeout(r,2500))])}catch(_){}
   if(turno!==Jefes._t||!el.isConnected){desecha(e);return false}
-  E=Object.assign(e,{el,modo,hp,t:0,cola:[],res:{},sac:0,emp:0,jc:null,jt:0,hk:'guardia',ht:0,ult:performance.now(),pl:modo==='ficha'?'jefe':'base',sig:7,furia:hp<.4&&hp>0,gira:0,lentos:0,nf:0});E.J.u.uH.value=cl(1-hp);if(hp<=0){E.caido=true;clip('cae');E.jt=9}
-  if(entra&&hp>0)clip('ruge');coge();return true},
+  E=Object.assign(e,{el,modo,hp,t:0,cola:[],res:{},sac:0,emp:0,jc:null,jt:0,hk:'guardia',ht:0,ult:performance.now(),aire,pl:modo==='combate'?'base':'jefe',sig:7,furia:hp<.4&&hp>0,gira:0,lentos:0,nf:0});E.J.u.uH.value=cl(1-hp);if(hp<=0){E.caido=true;clip('cae');E.jt=9}
+  if(entra&&hp>0)clip('ruge');if(modo==='ficha'){const l=new T.PointLight('#ffe2c8',7,3.2,1.6);l.position.set(-.1,2.1,4.6);e.sc.add(l)}coge();return true},
  suelta(){if(E&&Jefes.activo)deja()},
- toma(el,perfil){if(!E)return false;if(Jefes.activo&&el===S.el)return true;if(!G.mount(el,perfil||S.prof,'low'))return false;E.el=el;E.cola=[];E.ocup=0;E.hz=null;E.ek=null;E.lento=1;if(E.jc!=='cae')E.jc=null;E.hk='guardia';E.ht=0;E.pl=E.modo==='ficha'?'jefe':'base';if(!Jefes.activo)coge();return true},
+ toma(el,perfil,aire){if(!E)return false;if(aire)E.aire=aire;if(Jefes.activo&&el===S.el)return true;if(!G.mount(el,perfil||S.prof,'low'))return false;E.el=el;E.cola=[];E.ocup=0;E.hz=null;E.ek=null;E.lento=1;if(E.jc!=='cae')E.jc=null;E.hk='guardia';E.ht=0;E.pl=E.modo==='combate'?'base':'jefe';if(!Jefes.activo)coge();return true},
  /* una serie = un golpe. fuerza 0-1, hp = vida que queda (0-1), cae = el jefe se arrodilla */
  golpe(o={}){if(!E||E.caido)return false;if(!S.hero)return false;E.cola=[];E.lento=1;E.ocup=0;E.jc=null;E.sig=E.t+6+Math.random()*3;E.gira=0;const cae=o.cae||o.hp===0;golpeHeroe({...o,cae,final:o.final||cae});if(cae)E.caido=true;return true},
  /* victoria: la piedra se vuelve luz y el guardián queda libre */
