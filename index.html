@@ -41,7 +41,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 button.pri{background:var(--ink);border-color:var(--ink);color:var(--cream);font-weight:600}
 @media(hover:hover){button.pri:hover{opacity:.88}}
 button:disabled{opacity:.4;cursor:not-allowed}
-input[type=text],input[type=number],select{font-size:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-height:46px;width:100%}
+input[type=text],input[type=email],input[type=password],input[type=number],select{font-size:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-height:46px;width:100%}
 input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
 label{display:block;font-weight:500;color:var(--mut);font-size:14px;margin-bottom:6px}
 .wrap{max-width:1180px;margin:0 auto;padding:14px max(16px,3vw) 56px}
@@ -183,6 +183,10 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .week span{font-size:12px;color:var(--mut);text-transform:capitalize}
 .sheet{position:fixed;inset:0;background:#1f100c80;display:none;align-items:end;justify-content:center;z-index:11}
 .sheet.show{display:flex}
+.kcc{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45}.kcc input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--ink)}
+.kcl{background:none;border:0;padding:0;min-height:0;font:inherit;font-weight:600;color:var(--ink);text-decoration:underline}button.kcl.mt{min-height:44px;font-size:14px}
+.kcer{color:var(--red);min-height:1.4em;margin:10px 0 6px;font-size:14px}.kcd{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--steel);margin-right:7px}.kcd.ok{background:var(--ok)}.kcd.no{background:var(--red2)}
+.kco1{margin-top:8px;background:transparent;border-color:transparent;color:inherit}
 .sheetc{background:var(--bg);width:min(620px,100%);max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:12px 20px calc(20px + env(safe-area-inset-bottom));animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
 .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 10px}
@@ -335,7 +339,7 @@ details.more[open] summary::before{content:'– '}
 .hero button{color:#fffaf5}
 .bnav{background:#2a1f1af2}
 .bnav button[aria-current]{color:#fffaf5}
-input[type=text],input[type=number],select,.dico,.node .st,.node.rec,.lt i{background:var(--pan)}
+input[type=text],input[type=email],input[type=password],input[type=number],select,.dico,.node .st,.node.rec,.lt i{background:var(--pan)}
 .node.on,.ach div.got,.pill,.first{background:#3a1f29!important;border-color:#5a2f40}
 .warn{background:#3a2a12;color:#f6e3c4;border-color:#5a4220}
 .lia{background:#1d2b22;color:#dbeedf;border-color:#2e4a37}
@@ -424,7 +428,60 @@ input[type=text],input[type=number],select,.dico,.node .st,.node.rec,.lt i{backg
 .lvd p{margin:2px 0}
 @media(max-height:700px){.lvp{gap:9px;padding-top:14px}.lvp h2{font-size:21px}.lvr b{font-size:44px}.lvgo{min-height:52px}}
 @media(min-width:820px),(orientation:landscape) and (max-height:520px){.lv{grid-template:minmax(0,1fr)/minmax(0,1.2fr) minmax(320px,1fr)}.lvp{margin:0 0 0 -24px;border-radius:28px 0 0 28px;max-height:none;align-content:center;padding:24px}.lvr{width:min(210px,40dvh)}}
-.wm{font-weight:800;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:#e9a3b9;margin:0 0 6px}.rpe{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.rpe button.chip{min-height:44px;padding:0;min-width:0;justify-content:center}.rpe .chip[aria-pressed=true],.rpe .chip[aria-pressed=true]:hover{background:var(--ink);border-color:var(--ink);color:var(--cream)}.tagdl{display:inline-block;background:#f6dde5;color:#7a2448;border-radius:99px;padding:1px 8px;font-size:12px;font-weight:600}.card.dl{border:1.5px solid #e9a3b9}</style>
+.wm{font-weight:800;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:#e9a3b9;margin:0 0 6px}.rpe{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.rpe button.chip{min-height:44px;padding:0;min-width:0;justify-content:center}.rpe .chip[aria-pressed=true],.rpe .chip[aria-pressed=true]:hover{background:var(--ink);border-color:var(--ink);color:var(--cream)}.tagdl{display:inline-block;background:#f6dde5;color:#7a2448;border-radius:99px;padding:1px 8px;font-size:12px;font-weight:600}.card.dl{border:1.5px solid #e9a3b9}
+/* mundo */
+.mu-card{display:block;width:100%;padding:0;overflow:hidden;text-align:left;border-radius:24px;font-weight:400;min-height:0}
+.mu-map{position:relative;aspect-ratio:16/10;overflow:hidden;background:#fdf3e8}
+.mu-map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.mu-ct{display:grid;gap:3px;padding:14px 20px 18px;line-height:1.4}.mu-ct>b{font-size:21px;letter-spacing:-.03em;line-height:1.15;color:var(--ink)}.mu-ct .mut{font-size:15px}
+.mu-new{display:inline-block;background:#a3416a;color:#fff;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:600;line-height:1.6}
+.mu{--msk:#fdf3e8;position:fixed;inset:0;z-index:9;background:var(--msk);overflow:hidden;animation:fin .25s ease-out;color:var(--ink)}
+.mu[hidden],.mu [hidden]{display:none!important}
+.mu-c,.mu-l{position:absolute;inset:0}.mu-l{pointer-events:none;overflow:hidden}.mu-l>*{position:absolute;left:0;top:0;pointer-events:auto;will-change:transform}
+.mu-c .mu-map{position:absolute;inset:18% 0 auto;aspect-ratio:4/3}
+.mu-e{min-height:44px;background:none;border:0;padding:0 6px;font-weight:700;font-size:14px;letter-spacing:-.01em;display:flex;align-items:center;gap:5px;color:var(--ink);text-shadow:0 0 4px var(--msk),0 0 4px var(--msk),0 0 8px var(--msk),0 0 12px var(--msk)}
+.mu-e i,.mu-n.nv::after{width:10px;height:10px;border-radius:50%;background:#c2557a;box-shadow:0 0 0 3px #fff}
+.mu-n{width:44px;height:44px;min-height:44px;padding:0;border:0;background:none;font-size:14px;font-weight:700;color:#fffaf5;display:grid;place-items:center;isolation:isolate}
+.mu-n::before{content:'';position:absolute;inset:7px;border-radius:50%;background:#6b5a4f;border:2px solid #fffaf5;z-index:-1;box-shadow:0 3px 8px #1f100c55}
+.mu-n.on::before{background:#a3416a}.mu-n.nv::after{content:'';position:absolute;right:5px;top:5px}
+.mu .mu-tu{background:#1f100c;color:#fffaf5;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;pointer-events:none;box-shadow:0 3px 10px #1f100c55}
+.mu-tu::after{content:'';position:absolute;left:50%;bottom:-4px;width:9px;height:9px;background:inherit;transform:translateX(-50%) rotate(45deg);z-index:-1}
+.mu-top{position:absolute;inset:0 0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px 0;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:10px;align-items:center;text-align:center;pointer-events:none}
+.mu-top b{display:block;font-size:20px;letter-spacing:-.03em;line-height:1.1}.mu-top span{font-size:13px;color:var(--mut)}
+.mu-top button,.mu-x{pointer-events:auto;width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--pan)}
+.mu-top svg,.mu-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mu:not(.foco) #mug,.mu.foco .mu-top>div{visibility:hidden}
+.mu-car{position:absolute;inset:auto 0 0;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(24px,calc(50% - 220px)) calc(16px + env(safe-area-inset-bottom));scrollbar-width:none;align-items:stretch}
+.mu-car::-webkit-scrollbar{display:none}
+.mu-z{flex:0 0 min(100%,440px);scroll-snap-align:center;background:var(--pan);border:1px solid var(--line);border-radius:24px;padding:16px 18px;box-shadow:0 10px 30px #1f100c1f;display:flex;flex-direction:column}
+.mu-zt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.mu-zt h2{font-size:20px;line-height:1.15}.mu-zt span{flex:none;font-size:14px;font-weight:600;color:var(--mut)}
+.mu-z p{margin:3px 0 0;font-size:15px;line-height:1.4}.mu-z .note{font-size:14px}.mu-z .go1{margin-top:auto;padding-top:12px}.mu-z .go1 button{flex:1;padding:8px 10px;white-space:nowrap}.mu-z .go1 .pri{flex:1.35}
+.mu-b{display:flex;gap:4px;margin:10px 0 6px}.mu-b i{flex:1;height:7px;border-radius:9px;background:var(--line)}.mu-b i.on{background:var(--k)}
+.mu-p{position:absolute;inset:auto 0 0;max-width:620px;margin:0 auto;max-height:68%;overflow:auto;overscroll-behavior:contain;background:var(--bg);border-radius:26px 26px 0 0;padding:0 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px #1f100c26;animation:up .28s cubic-bezier(.2,.8,.2,1)}
+.mu-p.leer{max-height:70%}.mu-p.est{max-height:88%}
+.mu-p h2{font-size:27px;line-height:1.08;padding-right:52px;outline:none}.mu-p h3{margin:24px 0 8px}
+.mu-ph{position:sticky;top:0;z-index:2;background:var(--bg);margin:0 -20px;padding:20px 20px 10px}.mu-ph .mut{margin:6px 0 0;font-size:15px;line-height:1.45}.mu-ph .note{display:block;margin-bottom:4px;padding-right:52px}
+.mu-x{position:absolute;right:14px;top:14px}
+.zona .mu-ph{position:relative}.zona .mu-x{position:absolute}
+.mu-c1{margin:8px 0 0}
+.mu-h{list-style:none;margin:0;padding:0}.mu-h li{border-top:1px solid var(--line)}.mu-h li:first-child{border:0}
+.mu-h button,.mu-h div{width:100%;display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 12px;text-align:left;padding:11px 0;border:0;border-radius:0;background:none;align-items:center;min-height:56px}
+.mu-h b{font-weight:600;line-height:1.3}.mu-h small{grid-column:2;color:var(--mut);font-size:13px;line-height:1.4}.mu-h li:not(.on) b{color:var(--mut);font-weight:500}
+.mu-num{grid-row:1/3;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;background:var(--pan2);color:var(--mut)}.mu-h .on .mu-num{background:#a3416a;color:#fff}
+.mu-j{display:flex;gap:14px;align-items:flex-start}.mu-j img{width:92px;height:92px;object-fit:cover;border-radius:18px;flex:none;background:var(--dark)}.mu-j p{margin:2px 0 0;font-size:15px;line-height:1.4}.mu-j button{margin-top:10px}
+.mu-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;margin-top:12px}
+.mu-g button{display:grid;justify-items:center;align-content:start;gap:7px;border-radius:18px;padding:14px 6px 12px;background:var(--pan2);border-color:transparent;font-size:13px;line-height:1.2;color:var(--mut)}
+.mu-g svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.mu-g .on{background:#f6d9a8;color:#3a2210;font-weight:600}
+.mu-tx{font-size:18px;line-height:1.62}.mu-tx p{margin:0 0 1em;white-space:pre-line;animation:muT .5s ease-out both}@keyframes muT{from{opacity:0;transform:translateY(8px)}}
+.mu-rel{background:#f6d9a8;color:#3a2210;border-radius:18px;padding:12px 16px;margin:0 0 14px;display:grid}.mu-rel .note{color:#5d3f1f}.mu-rel b{font-size:19px;letter-spacing:-.02em}
+.mu-s{height:min(340px,40dvh);opacity:0;transition:opacity .4s}.mu-s.ya,.mu-s.ico{opacity:1}.mu-s.piedra canvas{filter:grayscale(1) sepia(.3) contrast(.78) brightness(1.25)}
+.stage.mu-s.ico svg{width:96px;margin:auto;fill:none;stroke:#e6d6c8;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.mu-p blockquote{margin:16px 0 8px;font-size:20px;line-height:1.35;letter-spacing:-.015em;font-weight:600}.mu-p.est>p{margin:0 0 14px}
+.mu-load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;color:var(--mut);background:var(--msk);text-align:center;padding:30px}
+.mu-load i{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--red);animation:muG .9s linear infinite}@keyframes muG{to{transform:rotate(1turn)}}
+@media(min-width:820px){.mu-p{inset:0 0 0 auto;margin:0;width:460px;max-height:none!important;border-radius:26px 0 0 26px}}
+@media(prefers-color-scheme:dark){.mu,.mu-map{--msk:#1c1410;background:#1c1410}.mu-g .on,.mu-rel{background:#5a4220;color:#fbe9cb}.mu-rel .note{color:#e6cda4}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -467,6 +524,113 @@ const SKIN=['#f1d3b8','#e0b48f','#c08a62','#8d5a3b','#5a3826'];
 const HAIRC=['#1d1512','#4a2c1a','#8a5a2b','#c9a15c','#b8b1a6','#7a1f17'];
 const HAIRS=[['corto','Corto'],['largo','Largo'],['recogido','Coleta'],['rapado','Rapado']];
 
+/* ==== MUNDO ==== Mapa e historia de Kalura. Todo el avance se calcula del registro;
+   lo único que se guarda es profile.mu={l:[capítulos leídos]}. Textos largos y 3D en mundo/ (carga diferida). */
+const MUNDO={
+ // req: leguas de cada capítulo. El quinto pide además un poder de la zona; el epílogo, vencer a su jefe (o fin leguas).
+ req:[1,6,16,32,55],fin:75,rey:{zonas:4,poderes:12},pro:'El día que se paró el viento',
+ zonas:[
+  {id:'costa',d:'otros',c:'Costa',n:'Costa del Primer Aliento',s:'Aquí empieza a moverse todo.',act:'plancha, comba, natación…',k:'#b5632f',jefe:'vigia',rel:'Farol del Vigía',am:'una barquera',t:['Huellas en la arena','La barquera Teca','Sal en las manos','Marea de fondo','La puerta del faro','Alguien enciende el faro']},
+  {id:'bosque',d:'calistenia',c:'Bosque',n:'Bosque Colgante',s:'Nadie pisa el suelo desde hace siglos.',act:'Calistenia',k:'#4c7a38',jefe:'raiz',rel:'Semilla de Hierro',am:'un chico que llegó a la rama',t:['Donde nadie pisa el suelo','Ivo, el que casi llega','La ley de la rama','El nudo','En lo más hondo','Soltar']},
+  {id:'forjas',d:'fuerza',c:'Forjas',n:'Forjas de Ceniza',s:'El hierro espera a que alguien lo levante.',act:'Fuerza',k:'#b0452a',jefe:'coloso',rel:'Yunque del Coloso',am:'una herrera',t:['Ceniza tibia','Bruna no regala nada','La colada','Lo que carga el maestro','Dentro del volcán','El mejor año']},
+  {id:'pantano',d:'flexibilidad',c:'Pantano',n:'Pantano de los Juncos',s:'Quien se pone rígido, se hunde.',act:'Flexibilidad',k:'#3f7257',jefe:'bruja',rel:'Espejo de Agua',am:'dos maestras',t:['El agua que no corre','Quieto no es parado','La cuenta de los centímetros','Donde la niebla piensa','La casa de las astas','Dos maestras']},
+  {id:'paramo',d:'carrera',c:'Páramo',n:'Páramo de los Huesos',s:'Solo una línea al fondo.',act:'correr',k:'#946415',jefe:'wyrm',rel:'Vértebra del Wyrm',am:'una mensajera',t:['Demasiado cielo','Adra, la mensajera','Costillas','Kilómetros de noche','La cabeza del Wyrm','Quien trae las mañanas']},
+  {id:'ciudadela',d:'gimnasia',c:'Ciudadela',n:'Ciudadela Hueca',s:'Una ciudad hecha para quien sabe caer.',act:'Gimnasia',k:'#a3416a',jefe:'caballero',rel:'Yelmo Hueco',am:'un caballero que volvió a caerse',t:['Escaleras para nadie','Los Sin Red','El ensayo','Una armadura muy bien hecha','La plaza bajo la luna','Cayó, fue precioso']},
+  {id:'corazon',d:null,c:'Corazón',n:'El Corazón Quieto',s:'Donde se paró el tiempo.',k:'#7a55a8',jefe:'rey',rel:'Corona del Pulso',t:['Una puerta sin cerrojo','Los guardianes no guardaban','La carta','El rey se levanta']}],
+ jefes:{
+  vigia:{n:'El Vigía de Sal',lore:'Farero que siguió encendiendo la luz hasta que la sal lo cubrió.',intro:'Nadie cruza sin luz. Enséñame la tuya.',fin:'Ahí está. La vi desde lejos. Enciende el faro.'},
+  raiz:{n:'La Madre Raíz',lore:'Sostenía el bosque entero. Ahora lo aprieta para no perderlo.',intro:'Todo lo que sube tuvo antes que agarrarse. Agárrate.',fin:'Te sueltas sin caer. Ya no eres rama. Eres árbol.'},
+  coloso:{n:'El Coloso de Ceniza',lore:'Un maestro herrero que se encerró en piedra para no gastarse.',intro:'Fui montaña. Fui horno. Dime, ¿cuánto calor cabe en ti?',fin:'Por fin, un golpe que calienta. Aviva el fuego por mí.'},
+  bruja:{n:'La Bruja del Pantano',lore:'Dobló el tiempo por encargo y se quedó dentro del pliegue.',intro:'El agua no empuja, pequeña llama. Dóblate o húndete.',fin:'Has aprendido a ceder sin romperte. Ya puedo soltar la niebla.'},
+  wyrm:{n:'El Wyrm de Hueso',lore:'Daba la vuelta al mundo cada noche. Por eso había mañanas.',intro:'Me detuve corriendo y aún corro. Alcánzame, si te queda aire.',fin:'Tus pasos suenan como los míos. Sigue tú. Yo, al fin, descanso.'},
+  caballero:{n:'El Caballero Hueco',lore:'El mejor acróbata de la ciudad, hasta que tuvo miedo de caer.',intro:'Dentro de mí no hay nadie. ¿Y dentro de ti?',fin:'Quien sostiene su propio peso no necesita armadura.'},
+  rey:{n:'El Rey Inmóvil',lore:'Tuvo un día perfecto y le pidió que no acabara.',intro:'Quieto no se pierde nada. Quédate.',fin:'Había olvidado cómo suena.'}}};
+MUNDO.zonas.forEach(z=>z.cap=z.t.map((t,i)=>({id:z.id+(i===z.t.length-1?'F':i+1),t})));
+const MUIDS=new Set(['pro',...MUNDO.zonas.flatMap(z=>z.cap.map(c=>c.id))]),MUHOGAR={titan:'forjas',acrobata:'ciudadela',sierpe:'pantano',errante:'paramo',asceta:'costa'};
+const muVal=m=>m&&typeof m==='object'&&Array.isArray(m.l)?{...m,l:[...new Set(m.l)].filter(x=>MUIDS.has(x))}:undefined;
+const muLeidos=()=>new Set(S.profile?.mu?.l||[]),muIr=k=>k&&k.id==='pro'?-1:MUNDO.zonas.findIndex(z=>z.cap.includes(k));
+/* Una legua = 10 minutos entrenados en la disciplina de la zona; cada prueba superada suma 2. */
+function muEstado(D,log=S.log){const L=muLeidos(),min={},v={...(S.profile?.cb?.v||{})};for(const e of log){if(e.kind!=='trial'&&e.d)min[e.d]=(min[e.d]||0)+(e.min||0);if(e.boss){const n=bossFor(weekKey(e.ts)).name;for(const j in MUNDO.jefes)if(MUNDO.jefes[j].n===n)v[j]=v[j]||e.ts}}
+ const Z=MUNDO.zonas.map(z=>{const ks=z.d?Object.keys(SKILLS).filter(k=>SKILLS[k].d===z.d):[],on=ks.filter(k=>D.prog[k].power),lg=z.d?Math.floor((min[z.d]||0)/10)+2*ks.reduce((s,k)=>s+D.prog[k].n,0):0;return{z,ks,on,lg,vence:!!v[z.jefe],caps:[],libre:false,p:0}});
+ const falta=(n,z)=>`Te ${n===1?'falta 1 legua':`faltan ${n} leguas`}: ${n<12?`unos ${n*10} min`:`unas ${Math.round(n/6)} h`} de ${z.d==='otros'?'Otros ('+z.act+')':z.act}`;
+ for(const s of Z.slice(0,6)){const{z,lg,on}=s;z.cap.forEach((c,i)=>{let f='';if(i<5){if(lg<MUNDO.req[i])f=falta(MUNDO.req[i]-lg,z);else if(i===4&&!on.length)f=`Despierta una estatua: consigue un poder de ${DISC[z.d].n}`}
+   else if(!s.caps[4].ok)f='Se abre después del capítulo 5';else if(!s.vence&&lg<MUNDO.fin)f=BOSSES.some(b=>b[0]===MUNDO.jefes[z.jefe].n)?`Vence a ${MUNDO.jefes[z.jefe].n} o llega a ${MUNDO.fin} leguas`:falta(MUNDO.fin-lg,z);
+   s.caps.push({...c,f,ok:!f||L.has(c.id),leido:L.has(c.id)})});s.libre=s.caps[5].ok;s.p=s.libre?1:lg?.15+.75*Math.sqrt(Math.min(1,lg/MUNDO.fin)):0}
+ const lib=Z.filter(s=>s.libre).length,co=Z[6];co.z.cap.forEach((c,i)=>{const n=i<3?i+1:MUNDO.rey.zonas,q=i<3?0:MUNDO.rey.poderes;let f=lib<n?`Libera ${n-lib} ${n-lib===1?'zona':'zonas'} más`:'';if(D.powers.length<q)f+=(f?' y ':'')+(f?'consigue ':'Consigue ')+`${q-D.powers.length} ${q-D.powers.length===1?'poder':'poderes'} más`;co.caps.push({...c,f,ok:!f||L.has(c.id),leido:L.has(c.id)})});
+ co.libre=co.caps[3].ok;co.p=co.libre?1:lib/6*.8;co.lib=lib;
+ let ult=null;for(const e of log)if(!e.seed&&(e.d||SKILLS[e.sk]))ult=e.d||SKILLS[e.sk].d;const aq=Math.max(0,MUNDO.zonas.findIndex(z=>ult?z.d===ult:z.id===MUHOGAR[S.profile?.cls]));
+ return{Z,lib,aq,vis:Object.keys(SKILLS).length,nuevos:[...(L.has('pro')?[]:[{id:'pro',t:MUNDO.pro}]),...Z.flatMap(s=>s.caps.filter(c=>c.ok&&!c.leido))]}}
+const muSig=s=>s.caps.find(c=>!c.ok);
+function muNuevos(D,A){try{const a=new Set(muEstado(D,S.log.filter(e=>e.id!==lastSess)).nuevos.map(c=>c.id));return muEstado(A).nuevos.filter(c=>!a.has(c.id))}catch(e){return[]}}
+const muOsc=()=>matchMedia('(prefers-color-scheme:dark)').matches,muQuieto=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* Tarjeta de Hoy: isla ya renderizada en piedra, y encima la de color, recortada según el avance. */
+const MUXY=[[82.6,55.1,13.4],[67.4,70.8,14.2],[64.6,38.1,12.1],[43.1,68,13.7],[43.4,34.5,11.6],[22.9,59,12.9],[23.5,35.1,11.4]];
+const muMapa=E=>{const s=muOsc()?'-n':'',m=E.Z.map((x,i)=>{if(!x.p)return'';const[a,b,r]=MUXY[i],q=r*(.35+.85*x.p);return`radial-gradient(ellipse ${q}% ${q*1.25}% at ${a}% ${b}%,#000 72%,transparent)`}).filter(Boolean).join(',');return`<div class="mu-map" aria-hidden="true"><img src="mundo/piedra${s}.webp" alt="" loading="lazy" decoding="async">${m?`<img src="mundo/color${s}.webp" alt="" loading="lazy" decoding="async" style="-webkit-mask-image:${m};mask-image:${m}">`:''}</div>`};
+function muCard(D){const E=muEstado(D),s=E.Z[E.aq],n=E.nuevos[0],g=muSig(s),q=n&&n.id!=='pro'?E.Z[muIr(MUNDO.zonas.flatMap(z=>z.cap).find(c=>c.id===n.id))]:s;
+ return`<button class="card mu-card" data-mu="1">${muMapa(E)}<span class="mu-ct"><span class="note">Tu viaje por Kalura</span><b>${n?.id==='pro'?'Un mundo de piedra te espera':q.z.n}</b><span class="mut">${n?`<span class="mu-new">Nuevo capítulo</span> ${n.t}`:g?g.f:'Zona liberada. El camino sigue.'}</span></span></button>`}
+/* ---- Capa a pantalla completa ---- */
+let muO=null,muCarga=null;
+const muJs=u=>new Promise((ok,no)=>{const t=document.createElement('script');t.src=u;t.onload=ok;t.onerror=()=>{t.remove();no(new Error(u))};document.head.appendChild(t)});
+const muLoad=()=>muCarga||(muCarga=(async()=>{await Promise.all([window.MUH||muJs('mundo/historia.js'),window.Mundo3D||muJs('mundo/mundo3d.js')]);for(let i=0;i<60&&!window.THREE;i++)await new Promise(r=>setTimeout(r,100))})().catch(e=>{muCarga=null;throw e}));
+const MUX='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',MUG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>';
+function muOpen(){if(muO||LV)return;let el=$('#mundo');if(!el){el=document.createElement('div');el.id='mundo';el.className='mu';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Mapa de Kalura');document.body.insertBefore(el,$('#sheet'))}
+ const E=muEstado(derive());muO={z:-1,pan:null,E,volver:document.activeElement,sc:scrollY};window.G3STOP=true;el.hidden=false;document.querySelector('.wrap').inert=true;$('#nav').inert=true;document.documentElement.style.overflow='hidden';
+ el.innerHTML=`<div class="mu-c"></div><div class="mu-l" ></div><div class="mu-top"><button id="mux" aria-label="Cerrar el mapa">${MUX}</button><div><b>Kalura</b><span id="mun"></span></div><button id="mug" aria-label="Ver todo el mapa">${MUG}</button></div><div class="mu-car" tabindex="-1"></div><div class="mu-p" hidden></div><div class="mu-load" role="status"><i></i>Buscando el camino…</div>`;
+ if(!(history.state&&history.state.ov))try{history.pushState({ov:1},'',location.href)}catch(e){}
+ $('#mux').onclick=()=>muClose();$('#mug').onclick=()=>muFoco(-1);$('#mux').focus({preventScroll:true});muCar();track('mundo_open',{});
+ const my=muO;muLoad().then(()=>new Promise(r=>setTimeout(r,60))).then(()=>{if(muO===my)muMontar()}).catch(()=>{if(muO!==my)return;$('#mundo .mu-load').innerHTML='<span>No se ha podido cargar el mapa. Comprueba la conexión.</span><button id="mur">Reintentar</button>';$('#mur').onclick=()=>{muClose(true);muOpen()}})}
+function muVisto(P){try{if(P)localStorage.setItem('gesta.mu.p',JSON.stringify(P));else{const x=JSON.parse(localStorage.getItem('gesta.mu.p')||'null');return Array.isArray(x)&&x.length===7?x.map(v=>+v||0):null}}catch(e){}return null}
+function muMontar(){const E=muO.E,c=$('#mundo .mu-c'),P=E.Z.map(s=>s.p),v=muVisto()||P.map(()=>0),car=$('#mundo .mu-car');
+ const ok=window.Mundo3D&&Mundo3D.open(c,{zonas:v.map(p=>({p})),nodos:E.Z.map(s=>s.caps.map(x=>x.ok)),estatuas:E.Z.map(s=>s.ks.map(k=>({on:D3(k)}))),oscuro:muOsc(),quieto:muQuieto(),arriba:84,abajo:car.offsetHeight+24,onFrame:muEtiq,onZona:i=>{if(!muO.pan)muFoco(i,1)},onLost:()=>{if(muO){Mundo3D.close();muPlano()}}});
+ function D3(k){return E.Z.some(s=>s.on.includes(k))}
+ $('#mundo .mu-load').hidden=true;if(ok){muEtiqs();muO.t3=setTimeout(()=>{if(!muO)return;const d=P.map((p,i)=>p-v[i]),m=d.indexOf(Math.max(...d));if(E.nuevos[0]?.id!=='pro'){Mundo3D.setP(P);if(d[m]>.01&&muVisto()&&!muO.pan)muFoco(m,1)}muVisto(P)},700)}else muPlano();
+ if(E.nuevos[0]?.id==='pro')muLeer('pro')}
+function muPlano(){$('#mundo .mu-c').innerHTML=muMapa(muO.E);$('#mundo .mu-l').innerHTML='';muO.plano=1}
+function muEtiqs(){const l=$('#mundo .mu-l');if(!l)return;const E=muO.E,nv=new Set(E.nuevos.map(c=>c.id));l.innerHTML=E.Z.map((s,i)=>`<button class="mu-e" data-i="${i}" style="--k:${s.z.k}" tabindex="-1">${s.z.c}${s.caps.some(c=>nv.has(c.id))?'<i></i>':s.libre?' ✓':''}</button>`).join('')+`<span class="mu-tu" aria-hidden="true">Tú</span>`+E.Z.map((s,i)=>s.caps.slice(0,i<6?5:3).map((c,j)=>`<button class="mu-n${c.ok?' on':''}${nv.has(c.id)?' nv':''}" data-n="${i},${j}" aria-label="Capítulo ${j+1}: ${esc(c.t)}${c.ok?'':'. '+esc(c.f)}">${j+1}</button>`).join('')).join('');
+ muO.e=[...l.querySelectorAll('.mu-e')];muO.n=[...l.querySelectorAll('.mu-n')].map(b=>[b,...b.dataset.n.split(',').map(Number)]);muO.tu=l.querySelector('.mu-tu');
+ muO.e.forEach(b=>b.onclick=()=>muFoco(+b.dataset.i,1));muO.n.forEach(([b,i,j])=>b.onclick=()=>{const c=muO.E.Z[i].caps[j];if(c.ok)muLeer(c.id);else toast(c.f)});if(Mundo3D.S)Mundo3D.S.dirty=2}
+function muEtiq(pr){if(!muO||!muO.e)return;const C=Mundo3D.C,N=Mundo3D.NOD,z=muO.z,pn=!!muO.pan,W=innerWidth,put=(b,p)=>{b.style.transform=`translate(-50%,-50%) translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`};
+ muO.e.forEach((b,i)=>{const v=z<0&&!pn;b.style.visibility=v?'':'hidden';if(v){const p=pr(C[i][0],.1,C[i][1]+2.25);p[0]=Math.max(48,Math.min(W-48,p[0]));put(b,p)}});
+ muO.n.forEach(([b,i,j])=>{const v=z===i&&!pn;b.style.visibility=v?'':'hidden';if(v){const[x,y]=N[i][j];put(b,pr(x,Mundo3D.H(x,y)+.3,y))}});
+ const s=muO.E.Z[muO.E.aq],k=Math.max(0,Math.min(4,s.caps.filter(c=>c.ok).length-1)),[x,y]=N[muO.E.aq][k];const v=!pn&&(z<0||z===muO.E.aq);muO.tu.style.visibility=v?'':'hidden';if(v)put(muO.tu,pr(x,Mundo3D.H(x,y)+(z<0?.75:1.15),y))}
+function muCar(){const E=muO.E,c=$('#mundo .mu-car'),nv=new Set(E.nuevos.map(x=>x.id));$('#mun').textContent=`${E.Z.reduce((s,x)=>s+x.on.length,0)} de ${E.vis} estatuas despiertas`;
+ c.innerHTML=E.Z.map((s,i)=>{const n=s.caps.find(x=>nv.has(x.id)),g=muSig(s),hecho=s.caps.filter(x=>x.ok).length;return`<section class="mu-z" data-i="${i}" style="--k:${s.z.k}" aria-label="${s.z.n}"><div class="mu-zt"><h2>${s.z.n}</h2><span>${i<6?`${s.lg} ${s.lg===1?'legua':'leguas'}`:`${s.lib} de 6 zonas`}</span></div><p class="mut">${s.z.s}</p><div class="mu-b" role="progressbar" aria-label="Capítulos abiertos" aria-valuemin="0" aria-valuemax="${s.caps.length}" aria-valuenow="${hecho}">${s.caps.map(x=>`<i class="${x.ok?'on':''}"></i>`).join('')}</div><p class="note">${n?(q=>q>1?`Tienes ${q} capítulos por leer.`:'Tienes un capítulo por leer.')(s.caps.filter(x=>nv.has(x.id)).length):g?g.f+'.':'Zona liberada.'}</p><div class="go1">${n?`<button class="pri" data-cap="${n.id}">Leer capítulo</button>`:''}<button class="${n?'':'pri'}" data-zona="${i}">Explorar</button></div></section>`}).join('');
+ c.querySelectorAll('[data-cap]').forEach(b=>b.onclick=()=>muLeer(b.dataset.cap));c.querySelectorAll('[data-zona]').forEach(b=>b.onclick=()=>muZona(+b.dataset.zona));
+ let t,dedo=0;c.onpointerdown=c.onwheel=()=>{dedo=1};c.onscroll=()=>{if(!dedo)return;clearTimeout(t);t=setTimeout(()=>{if(!muO||muO.pan)return;dedo=0;const i=muCerca();if(i!==muO.z)muFoco(i)},130)};muCentra(muO.z<0?E.aq:muO.z,1)}
+const muCerca=()=>{const c=$('#mundo .mu-car'),m=c.scrollLeft+c.clientWidth/2;let k=0,d=1e9;[...c.children].forEach((x,i)=>{const e=Math.abs(x.offsetLeft+x.offsetWidth/2-m);if(e<d){d=e;k=i}});return k};
+function muCentra(i,ya){const c=$('#mundo .mu-car'),x=c.children[i];if(x)c.scrollTo({left:x.offsetLeft-(c.clientWidth-x.offsetWidth)/2,behavior:ya||muQuieto()?'auto':'smooth'})}
+function muFoco(i,car){if(!muO)return;muO.z=i;$('#mundo').classList.toggle('foco',i>=0);if(car&&i>=0)muCentra(i);window.Mundo3D?.focus(i)}
+/* Paneles: zona, lectura y estatua. El mapa sigue vivo detrás. */
+function muPanel(tipo,html,arg){const p=$('#mundo .mu-p');muO.pan={tipo,arg};$('#mundo .mu-car').inert=$('#mundo .mu-l').inert=true;p.hidden=false;p.className='mu-p '+tipo;p.innerHTML=html;p.scrollTop=0;muMarg();const h=p.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}return p}
+function muMarg(){const M=window.Mundo3D;if(!M?.S)return;M.S.o.abajo=muO.pan&&innerWidth<820?$('#mundo .mu-p').offsetHeight:$('#mundo .mu-car').offsetHeight+24;M.focus(muO.z)}
+function muEst0(){if(!muO?.est)return;muO.est=0;window.G3STOP=true;const G=window.Gesta3D;try{G.stopDemo();G.setDemoSpeed(1)}catch(e){}window.Mundo3D?.pause(false)}
+function muCierra(){muEst0();muO.pan=null;const p=$('#mundo .mu-p');p.hidden=true;p.innerHTML='';$('#mundo .mu-car').inert=$('#mundo .mu-l').inert=false;muMarg();$('#mug').focus({preventScroll:true})}
+function muSuyo(z){const D=derive(),ks=Object.keys(SKILLS).filter(k=>SKILLS[k].d===z.d&&!D.prog[k].locked&&!SKILLS[k].ext&&!CAREFUL(k)&&PLANS[k]?.st[D.prog[k].cur]),pa=S.profile.path||[],f=k=>(D.prog[k].power?-5:0)+(pa.includes(k)?3:0)+D.prog[k].n/SKILLS[k].st.length;return ks.sort((a,b)=>f(b)-f(a))[0]}
+function muZona(i){muEst0();if(muO.z!==i)muFoco(i,1);const s=muO.E.Z[i],z=s.z,j=MUNDO.jefes[z.jefe],k=z.d&&muSuyo(z),CB=typeof Combate!=='undefined'?Combate:null,pelea=s.caps[4]?.ok&&!s.vence&&CB?.lista?.(z.jefe);
+ const p=muPanel('zona',`<div class="mu-ph" style="--k:${z.k}"><button class="mu-x" data-x aria-label="Volver al mapa">${MUX}</button><h2>${z.n}</h2><p class="mut">${z.s} ${i<6?`Aquí avanzas con ${z.d==='otros'?'Otros: '+z.act:z.act}.`:'Se abre al liberar las demás zonas.'}</p></div>
+ ${k?`<button class="pri full" data-ent="${k}">Entrenar ${SKILLS[k].n}</button><p class="note mu-c1">Cada 10 minutos son una legua. Cada prueba superada, dos.</p>`:''}
+ <h3>Historia</h3><ol class="mu-h">${s.caps.map((c,n)=>`<li class="${c.ok?'on':''}">${c.ok?`<button data-cap="${c.id}"><span class="mu-num">${n===s.caps.length-1?'★':n+1}</span><b>${c.t}</b><small>${c.leido?'Leído':'<span class="mu-new">Nuevo</span>'}</small></button>`:`<div><span class="mu-num">${n===s.caps.length-1?'★':n+1}</span><b>Capítulo por abrir</b><small>${c.f}</small></div>`}</li>`).join('')}</ol>
+ <h3>${i<6?'Guardián':'Quien espera arriba'}</h3><div class="mu-j"><img src="jefes/${z.jefe}.webp" alt="" onerror="this.remove()"><div><b>${j.n}</b><p class="mut">${j.lore}</p><p class="note">${s.libre?`Libre. Te dio: ${z.rel}.`:s.vence?'Vencido. Falta terminar su historia.':`Guarda: ${z.rel}.`}</p>${pelea?`<button class="pri" data-pelea="${z.jefe}">Entrar en la guarida</button>`:''}</div></div>
+ ${s.ks.length?`<h3>Estatuas <span class="mut">${s.on.length} de ${s.ks.length}</span></h3><p class="mut mu-c1">Cada una guarda un gesto. Despierta cuando consigues su poder.</p><div class="mu-g">${s.ks.map(x=>`<button class="${s.on.includes(x)?'on':''}" data-est="${x}"><svg viewBox="0 0 24 24" aria-hidden="true">${skIco(x)}</svg><span>${SKILLS[x].n}</span></button>`).join('')}</div>`:''}`,i);
+ p.querySelector('[data-x]').onclick=muCierra;p.querySelectorAll('[data-cap]').forEach(b=>b.onclick=()=>muLeer(b.dataset.cap));p.querySelectorAll('[data-est]').forEach(b=>b.onclick=()=>muEst(b.dataset.est,i));
+ const e=p.querySelector('[data-ent]');if(e)e.onclick=()=>{if(lvStored()){muClose(true);view='hoy';selSk=null;try{history.replaceState(null,'','#hoy')}catch(_){}render();scrollTo(0,0);toast('Tienes una sesión a medias en Hoy');return}muClose(true);openLive(k,derive().prog[k].cur)};
+ const g=p.querySelector('[data-pelea]');if(g)g.onclick=()=>{muClose(true);CB.abrir(z.jefe)}}
+function muLeer(id){muEst0();if(!window.MUH)return;const i=id==='pro'?-1:MUNDO.zonas.findIndex(z=>z.cap.some(c=>c.id===id)),s=i<0?null:muO.E.Z[i],c=i<0?{id,t:MUNDO.pro}:s.caps.find(x=>x.id===id),desde=muO.pan?.tipo==='zona';if(muO.z!==i)muFoco(i,1);
+ const am=muO.E.Z.filter(x=>x.libre&&x.z.am).map(x=>x.z.am),tx=MUH.cap[id].replace('{cls}',MUH.cls[S.profile.cls]||MUH.cls.asceta).replace('{amigos}',am.length>1?am.slice(0,-1).join(', ')+' y '+am[am.length-1]:am[0]||'los que despertaste'),nuevo=!muLeidos().has(id),fin=/F$/.test(id);
+ const p=muPanel('leer',`<div class="mu-ph" style="--k:${s?s.z.k:'#a3416a'}"><button class="mu-x" data-x aria-label="Cerrar la lectura">${MUX}</button><span class="note">${s?`${s.z.n} · ${fin?'Epílogo':'Capítulo '+(s.caps.indexOf(c)+1)}`:'Prólogo'}</span><h2>${c.t}</h2></div><div class="mu-tx">${tx.split('\n\n').map((t,n)=>`<p style="animation-delay:${Math.min(n*.12,.9)}s">${esc(t.replace(/(^|\s)—(?=\S)/g,'$1—\u2060'))}</p>`).join('')}</div>${fin&&s?`<div class="mu-rel"><span class="note">Reliquia conseguida</span><b>${s.z.rel}</b></div>`:''}<button class="pri full" data-ok>${id==='pro'?'Dar el primer paso':fin?'Seguir el viaje':'Continuar'}</button>`,id);
+ const sal=()=>{if(nuevo)muMarca(id);const n=s&&!fin&&muO.E.Z[i].caps.find(x=>x.ok&&!x.leido);if(id==='pro'){muCierra();const P=muO.E.Z.map(x=>x.p);window.Mundo3D?.S&&Mundo3D.setP(P);muVisto(P);setTimeout(()=>{if(muO&&!muO.pan&&muO.z<0)muFoco(muO.E.aq,1)},muQuieto()?0:1900)}else if(n&&nuevo)muLeer(n.id);else if(desde||nuevo)muZona(i);else muCierra()};
+ p.querySelector('[data-ok]').onclick=sal;p.querySelector('[data-x]').onclick=()=>{if(id==='pro')sal();else if(desde)muZona(i);else muCierra()}}
+function muMarca(id){const l=[...muLeidos(),id];putProfile({...S.profile,mu:{...(S.profile.mu||{}),l}});track('mundo_cap',{id});muO.E=muEstado(derive());const z=muO.z;muCar();muO.z=z;if(z>=0)muCentra(z,1);if(muO.e)muEtiqs()}
+function muEst(k,i){const s=muO.E.Z[i],on=s.on.includes(k),x=derive().prog[k],st=SKILLS[k].st,pw=st.find(t=>t[3]),G=window.Gesta3D;
+ const p=muPanel('est',`<div class="mu-ph" style="--k:${s.z.k}"><button class="mu-x" data-x aria-label="Volver a la zona">${MUX}</button><span class="note">${on?'Estatua despierta':'Estatua dormida'}</span><h2>${SKILLS[k].n}</h2></div><div class="stage mu-s ${on?'':'piedra'}"></div><blockquote>${MUH.est[k]}</blockquote><p class="mut">${on?'Este gesto ya es tuyo. Kalura lo recuerda contigo.':x.locked?`Para llegar hasta ella necesitas ${reqTxt(SKILLS[k].req)}.`:`Despierta cuando superes la prueba: <b>${pw[0]}</b>${pw[1]==='xh'?'':' · '+fmtT(pw)}. Llevas ${x.n} de ${st.indexOf(pw)+1} pasos.`}</p><button class="pri full" data-ir>${on?'Ver la habilidad':x.locked?'Ver qué le falta':'Ver el plan'}</button>`,k);
+ p.querySelector('[data-x]').onclick=()=>muZona(i);p.querySelector('[data-ir]').onclick=()=>{muClose(true);selSk=k;selDisc=SKILLS[k].d;view='habilidades';try{history.replaceState(null,'','#habilidades/'+k)}catch(e){}render();scrollTo(0,0)};
+ const g=p.querySelector('.mu-s'),sin=()=>{g.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${skIco(k)}</svg>`;g.classList.add('ico')};if(!G){sin();return}
+ window.Mundo3D?.pause(true);window.G3STOP=false;muO.est=1;const my=muO.pan;try{const d=G.demoFor(SKILLS[k].n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''));if(!G.mount(g,S.profile,'low')||!d||!G.playDemo(g,d,S.profile,'low')){sin();return}G.setDemoSpeed(on?1:0);if(!on)setTimeout(()=>{if(muO&&muO.pan===my)try{G.foto?.();G.S.dirty=1}catch(e){}g.classList.add('ya')},900);else g.classList.add('ya')}catch(e){sin()}}
+function muBack(){try{history.pushState({ov:1},'',location.href)}catch(e){}const x=$('#mundo .mu-p [data-x]');if(muO.pan&&x)x.click();else if(muO.z>=0&&!muO.plano)muFoco(-1);else muClose()}
+function muClose(sigue){if(!muO)return;muEst0();clearTimeout(muO.t3);const v=muO.volver,y=muO.sc;try{window.Mundo3D?.close()}catch(e){}muO=null;window.G3STOP=false;const el=$('#mundo');el.hidden=true;el.innerHTML='';el.classList.remove('foco');document.querySelector('.wrap').inert=false;$('#nav').inert=false;document.documentElement.style.overflow='';
+ if(sigue)return;if(history.state&&history.state.ov){ignorePop=true;history.back()}render();scrollTo(0,y);$('[data-mu]')?.focus({preventScroll:true})}
+/* ==== FIN MUNDO ==== */
+
 /* ---------- Utilidades ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -482,7 +646,7 @@ let S={profile:null,log:[]};
 let tab='entrenar',draft=null,form={d:null,min:30,int:1,note:''};
 const LK='gesta.v1';
 try{const r=JSON.parse(localStorage.getItem(LK)||'null');if(r&&typeof r==='object'){S.profile=r.profile||null;S.log=Array.isArray(r.log)?r.log.sort((a,b)=>a.ts-b.ts):[]}}catch(e){}
-const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}};
+const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}Cloud.touch()};
 
 /* ---------- Derivación ---------- */
 function levelInfo(xp){let L=1,rem=xp;while(rem>=xpFor(L)){rem-=xpFor(L);L++}return{L,rem,need:xpFor(L)}}
@@ -580,13 +744,13 @@ let db=null,base='',dbOn=false;
 async function put(e){S.log=[...S.log.filter(x=>x.id!==e.id),e].sort((a,b)=>a.ts-b.ts);saveLocal();render();
  if(dbOn)try{await db.doc(base+'/lists/log/'+e.id).set(e)}catch(err){flag('No se pudo guardar en la nube; queda en este navegador')}}
 function validProfile(p){if(!p||typeof p!=='object'||!CLASSES[p.cls]||!['f','m'].includes(p.sex))return null;const n=(v,a,b,d)=>Number.isFinite(+v)&&+v>=a&&+v<=b?+v:d;
- return{...p,name:String(p.name||'Sin nombre').slice(0,24),skin:n(p.skin,0,SKIN.length-1,1),hc:n(p.hc,0,HAIRC.length-1,0),hs:HAIRS.some(h=>h[0]===p.hs)?p.hs:HAIRS[0][0],h:n(p.h,145,210,170),w:n(p.w,40,150,65),age:n(p.age,14,85,30),days:n(p.days,2,6,3),goal:DISC[p.goal]?p.goal:null,topc:p.topc==null?undefined:n(p.topc,0,TOPC.length-1,0),top:p.top!=null&&TOPN[p.top]&&(p.top!=='sin'||p.sex==='m')?p.top:undefined,bot:BOTN[p.bot]?p.bot:undefined}}
+ return{...p,name:String(p.name||'Sin nombre').slice(0,24),skin:n(p.skin,0,SKIN.length-1,1),hc:n(p.hc,0,HAIRC.length-1,0),hs:HAIRS.some(h=>h[0]===p.hs)?p.hs:HAIRS[0][0],h:n(p.h,145,210,170),w:n(p.w,40,150,65),age:n(p.age,14,85,30),days:n(p.days,2,6,3),goal:DISC[p.goal]?p.goal:null,topc:p.topc==null?undefined:n(p.topc,0,TOPC.length-1,0),top:p.top!=null&&TOPN[p.top]&&(p.top!=='sin'||p.sex==='m')?p.top:undefined,bot:BOTN[p.bot]?p.bot:undefined,mu:muVal(p.mu)}}
 function validEntry(e){if(!e||typeof e!=='object'||typeof e.id!=='string'||!Number.isFinite(e.ts)||e.ts<1.5e12||e.ts>Date.now()+864e5)return null;const c=(v,m)=>Math.max(0,Math.min(m,+v||0));
  const base={id:e.id.slice(0,40),ts:e.ts,xp:c(e.xp,500),qx:c(e.qx,300),bx:c(e.bx,300),dmg:c(e.dmg,1000),boss:!!e.boss,at:{}};for(const a in ATTR)if(e.at?.[a])base.at[a]=c(e.at[a],10);
  if(e.kind==='trial'){const sk=SKILLS[e.sk];if(!sk||!Number.isInteger(e.step)||!sk.st[e.step]||!Number.isFinite(+e.val))return null;return{...base,kind:'trial',v:2,sk:e.sk,step:e.step,val:+e.val,pass:!!e.pass,pain:c(e.pain,10),seed:e.seed?1:undefined}}
  if(!DISC[e.d]||!INT[e.int]||!(e.min>=1&&e.min<=600))return null;return{...base,d:e.d,int:e.int,min:Math.round(e.min),note:String(e.note||'').slice(0,120),q:Array.isArray(e.q)?e.q.filter(x=>typeof x==='string').slice(0,5):[],feel:typeof e.feel==='string'?e.feel:undefined,...(SKILLS[e.sk]?{sk:e.sk}:{}),...(e.rpe>=1&&e.rpe<=10?{rpe:Math.round(e.rpe)}:{}),...(Array.isArray(e.ex)?{ex:e.ex.slice(0,8).filter(x=>x&&typeof x.n==='string'&&Array.isArray(x.v)).map(x=>({n:x.n.slice(0,80),u:['r','s','t'].includes(x.u)?x.u:'r',v:x.v.slice(0,30).map(v=>c(v,20000)),...(Array.isArray(x.kg)?{kg:x.kg.slice(0,30).map(v=>c(v,500))}:{})}))}:{})}}
 async function importAll(p,lg){const ids=new Set(S.log.map(x=>x.id)),add=lg.filter(e=>!ids.has(e.id));S.log=[...S.log,...add].sort((a,b)=>a.ts-b.ts);await putProfile(p);toast(`Copia restaurada: ${add.length} ${add.length===1?'entrada nueva':'entradas nuevas'}`);if(dbOn)for(const e of add)db.doc(base+'/lists/log/'+e.id).set(e).catch(()=>{})}
-async function del(id){S.log=S.log.filter(x=>x.id!==id);saveLocal();render();if(dbOn)try{await db.doc(base+'/lists/log/'+id).delete()}catch(e){}}
+async function del(id){S.log=S.log.filter(x=>x.id!==id);Cloud.gone(id);saveLocal();render();if(dbOn)try{await db.doc(base+'/lists/log/'+id).delete()}catch(e){}}
 async function putProfile(p){S.profile=p;saveLocal();render();if(dbOn)try{await db.doc(base+'/profile').set(p)}catch(e){flag('No se pudo guardar en la nube')}}
 let saveTxt='Guardado en este navegador';function flag(t){saveTxt=t;const e=$('#save');if(e)e.textContent=t}
 (async()=>{try{
@@ -601,6 +765,141 @@ let saveTxt='Guardado en este navegador';function flag(t){saveTxt=t;const e=$('#
    if(!gotL){const ids=new Set(remote.map(e=>e.id));for(const e of S.log)if(!ids.has(e.id)){remote.push(e);db.doc(base+'/lists/log/'+e.id).set(e).catch(()=>{})}}
    S.log=remote.sort((a,b)=>a.ts-b.ts);gotL=true;dbOn=gotP&&gotL;if(dbOn)flag('Guardado en tu cuenta');saveLocal();render()},()=>{});
 }catch(e){}})();
+
+/* ---------- Cuenta y copia en la nube (Firebase por REST) ----------
+ El móvil manda: todo se guarda primero en local (gesta.v1) y luego se sincroniza.
+ users/{uid} guarda el perfil y users/{uid}/log/{id} una entrada por documento:
+ j = JSON, m = fecha del cambio, x = borrado, u = hora del servidor (cursor de bajada).
+ Sin FB.key, o dentro del artifact, no hay cuenta y la app funciona como siempre. */
+const FB={key:'',pid:''};
+const Cloud=(()=>{
+ const on=!!FB.key&&!window.claude,AK='gesta.auth',MK='gesta.sync',BK='gesta.antes',J=JSON.stringify;
+ const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},wr=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,J(v));return true}catch(e){return false}};
+ const hs=s=>hash(s).toString(36)+'.'+s.length,fresh=uid=>({uid,base:null,rm:0,pm:0,syn:{},del:{},cur:null,linked:false,mode:null,at:0});
+ // auth: {uid,email,rt,ver,pend}. pend = falta elegir qué hacer con el progreso de este móvil
+ let auth=on?rd(AK):null,M=(on&&rd(MK))||fresh(null),tok=null,busy=null,again=false,tm=null,fails=0,state='',seenP=J(S.profile),repulled=false,late=false;
+ const saveM=()=>wr(MK,M),saveA=()=>wr(AK,auth);
+ const ER={EMAIL_EXISTS:'Ya hay una cuenta con ese correo. Entra con tu contraseña.',INVALID_LOGIN_CREDENTIALS:'El correo o la contraseña no coinciden.',INVALID_PASSWORD:'El correo o la contraseña no coinciden.',EMAIL_NOT_FOUND:'El correo o la contraseña no coinciden.',INVALID_EMAIL:'Ese correo no parece válido.',MISSING_EMAIL:'Escribe tu correo.',WEAK_PASSWORD:'La contraseña es demasiado corta.',PASSWORD_DOES_NOT_MEET_REQUIREMENTS:'Elige una contraseña más larga, con letras y números.',TOO_MANY_ATTEMPTS_TRY_LATER:'Demasiados intentos. Espera unos minutos.',USER_DISABLED:'Esta cuenta está desactivada.',QUOTA_EXCEEDED:'No podemos enviar más correos hoy. Prueba mañana.',RED:'No hay conexión. Tu progreso sigue guardado en este móvil.'};
+ const say=e=>ER[e?.code]||'Algo ha fallado. Tu progreso sigue guardado en este móvil; prueba otra vez en un rato.';
+ const DEAD=['TOKEN_EXPIRED','USER_NOT_FOUND','USER_DISABLED','INVALID_REFRESH_TOKEN','INVALID_ID_TOKEN'];
+ async function http(url,opt){let r;const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
+  try{r=await fetch(url,{...opt,signal:c.signal});const txt=await r.text();let d=null;try{d=txt?JSON.parse(txt):null}catch(e){}
+   if(r.ok)return d;const x=(Array.isArray(d)?d[0]:d)?.error||{};throw Object.assign(new Error('nube'),{code:String(x.message||'').split(/[ :]/)[0],st:x.status||'',http:r.status})}
+  catch(e){if(e.http)throw e;throw Object.assign(new Error('red'),{code:'RED'})}finally{clearTimeout(t)}}
+ const idt=(m,b)=>http(`https://identitytoolkit.googleapis.com/v1/accounts:${m}?key=${FB.key}`,{method:'POST',headers:{'content-type':'application/json','x-firebase-locale':'es'},body:J(b)});
+ async function token(){if(tok&&tok.uid===auth.uid&&tok.exp>Date.now()+60000)return tok.t;const u=auth.uid;
+  const d=await http(`https://securetoken.googleapis.com/v1/token?key=${FB.key}`,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(auth.rt)});
+  same(u);auth.rt=d.refresh_token;saveA();tok={uid:u,t:d.id_token,exp:Date.now()+d.expires_in*1000};return tok.t}
+ const same=u=>{if(auth?.uid!==u)throw Object.assign(new Error('otra cuenta'),{code:'CAMBIO'})};
+ const ROOT=`projects/${FB.pid}/databases/(default)/documents`,doc=u=>`${ROOT}/users/${u}`;
+ async function fs(path,body){return http('https://firestore.googleapis.com/v1/'+path,{method:body?'POST':'GET',headers:{authorization:'Bearer '+await token(),...(body?{'content-type':'application/json'}:{})},...(body?{body:J(body)}:{})})}
+ const upd=(name,j,m,x,pre)=>({update:{name,fields:{j:{stringValue:j},m:{integerValue:String(m)},x:{booleanValue:!!x}}},updateTransforms:[{fieldPath:'u',setToServerValue:'REQUEST_TIME'}],...(pre?{currentDocument:pre}:{})});
+ async function getRoot(u){try{const d=await fs(doc(u));return{j:d.fields.j.stringValue,m:+d.fields.m.integerValue,t:d.updateTime}}catch(e){if(e.http===404)return null;throw e}}
+ async function getLog(u,cur){const out=[];let at=cur?[{timestampValue:new Date(Date.parse(cur)-60000).toISOString()},{referenceValue:doc(u)+'/log/-'}]:null,top=cur;
+  for(;;){const q={from:[{collectionId:'log'}],orderBy:[{field:{fieldPath:'u'}},{field:{fieldPath:'__name__'}}],limit:300,...(at?{startAt:{values:at,before:false}}:{})};
+   const r=(await fs(doc(u)+':runQuery',{structuredQuery:q})).filter(x=>x.document);same(u);
+   for(const {document:d} of r)out.push({id:d.name.split('/').pop(),j:d.fields.j.stringValue,x:d.fields.x.booleanValue});
+   if(r.length){const d=r[r.length-1].document;top=d.fields.u.timestampValue;at=[{timestampValue:top},{referenceValue:d.name}]}
+   if(r.length<300)return{out,top}}}
+ // syn[id] = huella de lo último subido o bajado, o 'x' si se borró
+ // Perfil: mezcla por campos respecto a la última versión común, para que dos móviles no se pisen
+ function mergeP(base,loc,rem,mine){const o={...rem},b=base||{};for(const k of new Set([...Object.keys(loc),...Object.keys(b)]))if(J(loc[k])!==J(b[k])&&(J(rem[k])===J(b[k])||mine)){if(loc[k]===undefined)delete o[k];else o[k]=loc[k]}return o}
+ function backup(){if(!S.profile&&!S.log.length)return;if(!wr(BK,{v:1,at:Date.now(),profile:S.profile,log:S.log}))throw Object.assign(new Error('sin sitio'),{code:'LLENO'})}
+ async function once(){const u=auth.uid;let r=await getRoot(u);same(u);
+  if(!r&&M.linked){const d=await idt('lookup',{idToken:await token()});same(u);if(!d.users?.length)throw Object.assign(new Error('sin cuenta'),{code:'USER_NOT_FOUND'});M.syn={};M.cur=null;M.base=null;M.rm=0;M.linked=false}
+  if(!auth.ver){const d=await idt('lookup',{idToken:await token()});same(u);if(d.users?.[0]?.emailVerified){auth.ver=true;saveA()}}
+  const have=new Set(S.log.map(e=>e.id));if(M.cur&&!repulled&&Object.keys(M.syn).some(id=>M.syn[id]!=='x'&&!have.has(id)&&!M.del[id])){repulled=true;M.cur=null}
+  let L=await getLog(u,M.cur);const rp=r?validProfile(JSON.parse(r.j)):null;if(r&&!rp)throw Object.assign(new Error('perfil'),{code:'PERFIL'});
+  // A partir de aquí, sin esperas hasta guardar: lo bajado entra de una vez
+  let ch=false;
+  if(M.mode){if(rp){backup();if(M.mode==='cuenta'){S.log=[];S.profile=null}else S.log=S.log.filter(e=>!e.seed)}M.mode=null;ch=true}
+  const by=new Map(S.log.map(e=>[e.id,e]));
+  for(const x of L.out){const c=by.get(x.id),ch0=c&&hs(J(c));
+   if(x.x){if(c&&M.syn[x.id]!=='x'&&(!M.syn[x.id]||M.syn[x.id]===ch0)){by.delete(x.id);ch=true}if(!by.has(x.id))M.syn[x.id]='x';delete M.del[x.id];continue}
+   if(M.del[x.id]&&!c)continue;const h=hs(x.j);if(c&&h===ch0){M.syn[x.id]=h;continue}if(c&&M.syn[x.id]&&M.syn[x.id]!==ch0)continue;
+   let e=null;try{e=validEntry(JSON.parse(x.j))}catch(_){}if(!e||e.id!==x.id)continue;e=JSON.parse(J(e));const eh=hs(J(e));M.syn[x.id]=eh;if(eh!==ch0){by.set(x.id,e);ch=true}}
+  if(ch)S.log=[...by.values()].sort((a,b)=>a.ts-b.ts);
+  if(rp&&(r.m!==M.rm||!S.profile)){const o=JSON.parse(J(S.profile&&M.base?mergeP(M.base,S.profile,rp,M.pm>r.m):rp));if(J(o)!==J(S.profile)){if(!S.profile)draft=null;S.profile=o;ch=true}M.base=JSON.parse(J(rp));M.rm=r.m}
+  M.cur=L.top;seenP=J(S.profile);
+  if(ch){if(!store())throw Object.assign(new Error('sin sitio'),{code:'LLENO'});paint()}saveM();
+  // Subida: entradas nuevas o cambiadas y borrados, y al final el perfil
+  for(const e of S.log)if(!/^(?!__)[\w-]{1,40}$/.test(e.id)){e.id=uid();store()}
+  const now=Date.now(),ids=new Set(S.log.map(e=>e.id)),W=[];
+  for(const id in M.del)if(ids.has(id))delete M.del[id];else W.push({id,x:1,w:upd(doc(u)+'/log/'+id,'',now,1)});
+  for(const e of S.log){const j=J(e),h=hs(j);if(M.syn[e.id]!==h)W.push({id:e.id,h,w:upd(doc(u)+'/log/'+e.id,j,now,0)})}
+  for(let i=0;i<W.length;i+=200){const b=W.slice(i,i+200);await fs(ROOT+':commit',{writes:b.map(x=>x.w)});same(u);for(const x of b)if(x.x){delete M.del[x.id];M.syn[x.id]='x'}else M.syn[x.id]=x.h;saveM()}
+  if(S.profile){const pj=J(S.profile);if(!r||pj!==J(M.base)){const m=Math.max(M.pm||now,(r?.m||0)+1);
+   try{await fs(ROOT+':commit',{writes:[upd(doc(u),pj,m,0,r?{updateTime:r.t}:{exists:false})]})}catch(e){if(['FAILED_PRECONDITION','ALREADY_EXISTS','ABORTED'].includes(e.st)){again=true;return}throw e}
+   same(u);M.base=JSON.parse(pj);M.rm=m}}
+  M.linked=!!(r||S.profile);M.at=Date.now();saveM()}
+ const store=()=>{try{localStorage.setItem(LK,J(S));return true}catch(e){return false}};
+ // No repintar mientras se escribe en la pantalla: se hace al salir del campo
+ function paint(){const a=document.activeElement;if(a&&a!==document.body&&$('#app').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){if(!late){late=true;a.addEventListener('blur',()=>{late=false;setTimeout(render,250)},{once:true})}return}render()}
+ function sync(){clearTimeout(tm);tm=null;if(!on||!auth||auth.pend||auth.out)return Promise.resolve(false);if(busy){again=true;return busy}
+  busy=(async()=>{let ok=false;set('sync');try{let n=0;do{again=false;await once()}while(again&&++n<5);fails=0;ok=true;set('ok')}
+   catch(e){if(DEAD.includes(e.code)){auth.out=true;saveA();tok=null;set('out')}else if(e.code!=='CAMBIO'){fails++;set(e.code==='RED'?'red':e.code==='LLENO'?'lleno':'err');tm=setTimeout(sync,Math.min(600000,15000*2**fails))}}
+   finally{busy=null}return ok})();return busy}
+ function set(s){state=s;flag(on&&auth?{ok:'Guardado en tu cuenta',sync:'Guardando en tu cuenta…',red:'Sin conexión: guardado en este móvil',lleno:'Este móvil no tiene espacio libre',out:'Vuelve a entrar en tu cuenta',err:'Guardado en este móvil; reintentando'}[s]||'Guardado en este navegador':'Guardado en este navegador');const c=$('#kcst');if(c)c.innerHTML=line()}
+ function touch(){if(!on)return;const j=J(S.profile);if(j!==seenP){seenP=j;M.pm=Date.now();if(M.uid)saveM()}if(auth){clearTimeout(tm);tm=setTimeout(sync,1500)}}
+ function gone(id){if(on&&M.uid){M.del[id]=1;saveM()}}
+ /* Entrar */
+ async function begin(d){if(busy)await busy;auth={uid:d.localId,email:d.email,rt:d.refreshToken,ver:false};tok={uid:d.localId,t:d.idToken,exp:Date.now()+d.expiresIn*1000};
+  try{navigator.storage?.persist?.()}catch(e){}
+  if(M.uid===auth.uid&&!M.mode){saveA();return sync()}
+  auth.pend=true;saveA();return ask()}
+ async function ask(){const u=auth.uid,other=!!M.uid&&M.uid!==u,r=await getRoot(u);same(u);const real=!!S.profile;
+  if(real&&(r||other)){const p=r&&validProfile(JSON.parse(r.j));choose(p,other);return null}
+  return settle(r?'cuenta':null)}
+ function settle(mode){M={...fresh(auth.uid),mode};delete auth.pend;saveM();saveA();return sync()}
+ function choose(p,other){const n=S.log.filter(e=>!e.seed).length;
+  sheet(`<h2 id="kct">Hay dos progresos</h2><p class="mut">En este móvil está <b>${esc(S.profile.name)}</b>, con ${n} ${n===1?'entrada':'entradas'}. ${p?`En tu cuenta está <b>${esc(p.name)}</b>.`:'Es de otra cuenta, y la tuya aún está vacía.'} Elige con qué seguir. Guardamos una copia de lo que hay en este móvil por si te arrepientes.</p>
+   <button class="pri full mt" data-ch="a">${p?'Usar el de mi cuenta':'Empezar de cero en mi cuenta'}</button><button class="full mt" data-ch="b">${p?'Juntar los entrenamientos en mi cuenta':'Pasar este progreso a mi cuenta'}</button><button class="back full mt" data-ch="c">Decidir más tarde</button>`);
+  document.querySelectorAll('[data-ch]').forEach(b=>b.onclick=async()=>{const c=b.dataset.ch;if(c==='c'){closeSheet();render();return}
+   try{if(!p&&c==='a'){backup();S={profile:null,log:[]};store();seenP=J(null)}}catch(e){toast('Este móvil no tiene espacio para la copia. No se ha cambiado nada.');return}
+   closeSheet();done(await settle(p?(c==='a'?'cuenta':'juntar'):null));render()})}
+ const done=ok=>{if(ok===null)return;toast(ok?'Tu progreso está a salvo en tu cuenta':'Has entrado. Subiremos tu progreso cuando haya conexión.')};
+ /* Pantallas */
+ function sheet(h){const sh=$('#sheet');delete sh.dataset.demo;sh.innerHTML=`<div class="sheetc" role="dialog" aria-modal="true" aria-labelledby="kct"><div class="grab"></div>${h}</div>`;sh.classList.add('show');sh.onclick=e=>{if(e.target===sh)closeSheet()};const x=$('#kcx');if(x)x.onclick=closeSheet}
+ const head=t=>`<div class="row" style="margin:0"><h2 id="kct">${t}</h2><button class="del" id="kcx" type="button">Cerrar</button></div>`;
+ function open(m='alta',mail=''){mail=mail||auth?.email||'';const T={alta:['Crea tu cuenta','Crear cuenta'],entrar:['Entra en tu cuenta','Entrar'],clave:['Recupera tu contraseña','Enviar correo'],borrar:['Borrar tu cuenta','Borrar cuenta y copia']}[m];
+  sheet(`${head(T[0])}<form id="kcf" novalidate>
+   ${m==='alta'?'<p class="mut">Guarda tu héroe y tus entrenamientos para recuperarlos en cualquier móvil.</p>':m==='clave'?'<p class="mut">Te enviaremos un enlace para elegir otra contraseña.</p>':m==='borrar'?'<p class="mut">Se borran para siempre la cuenta y la copia en la nube. Lo que hay en este móvil se queda. Escribe tu contraseña para confirmarlo.</p>':''}
+   <label class="mt" for="kce">Correo</label><input type="email" id="kce" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(mail)}" ${m==='borrar'?'readonly':''}>
+   ${m==='clave'?'':`<label class="mt" for="kcp">Contraseña</label><input type="password" id="kcp" name="password" autocomplete="${m==='alta'?'new-password':'current-password'}">${m==='alta'?'<p class="note" style="margin:6px 0 0">8 caracteres como mínimo.</p>':''}`}
+   ${m==='alta'?`<label class="kcc mt"><input type="checkbox" id="kcok"><span>Acepto que Kalura guarde en la nube mi progreso, que incluye datos de salud: peso, altura, edad, cuestionario inicial y molestias. <button type="button" class="kcl" id="kcpv">Ver privacidad</button></span></label>`:''}
+   <p class="kcer" id="kcer" role="alert"></p><button class="pri full" id="kcgo" type="submit">${T[1]}</button></form>
+   ${m==='alta'?'<button class="back full" data-kc="entrar">Ya tengo cuenta</button>':m==='entrar'?'<button class="back full" data-kc="clave">He olvidado la contraseña</button><button class="back full" data-kc="alta">Crear una cuenta</button>':m==='clave'?'<button class="back full" data-kc="entrar">Volver</button>':''}`);
+  document.querySelectorAll('#sheet [data-kc]').forEach(b=>b.onclick=()=>open(b.dataset.kc,$('#kce').value));const pv=$('#kcpv');if(pv)pv.onclick=()=>privacy($('#kce').value);
+  const bad=t=>{$('#kcer').textContent=t;const g=$('#kcgo');g.disabled=false;g.textContent=T[1]};
+  $('#kcf').onsubmit=async ev=>{ev.preventDefault();const f=ev.target,g=$('#kcgo');if(g.disabled)return;const email=$('#kce').value.trim(),password=$('#kcp')?.value||'';
+   if(!/^\S+@\S+\.\S+$/.test(email))return bad(ER.INVALID_EMAIL);if(m!=='clave'&&!password)return bad('Escribe tu contraseña.');if(m==='alta'&&password.length<8)return bad('Usa al menos 8 caracteres.');if(m==='alta'&&!$('#kcok').checked)return bad('Para guardar la copia necesitamos que aceptes esa casilla.');
+   bad('');g.disabled=true;g.textContent='Un momento…';
+   try{if(m==='clave'){await idt('sendOobCode',{requestType:'PASSWORD_RESET',email}).catch(e=>{if(e.code!=='EMAIL_NOT_FOUND')throw e});closeSheet();toast('Si hay una cuenta con ese correo, te llegará un enlace. Mira también en spam.');return}
+    const d=await idt(m==='alta'?'signUp':'signInWithPassword',{email,password,returnSecureToken:true});
+    if(m==='borrar'){await wipe(d);return}
+    if(m==='alta')idt('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:d.idToken}).catch(()=>{});
+    if(f.isConnected)closeSheet();const ok=await begin({...d,email:d.email||email});track(m==='alta'?'account_new':'account_in');render();done(ok)}
+   catch(e){if(f.isConnected)bad(say(e));else toast(say(e))}}}
+ async function wipe(d){if(busy)await busy;clearTimeout(tm);if(d.localId!==auth?.uid)throw new Error('otra');const u=auth.uid;auth.rt=d.refreshToken;delete auth.out;auth.pend=true;saveA();tok={uid:u,t:d.idToken,exp:Date.now()+d.expiresIn*1000};
+  try{const {out}=await getLog(u,null);for(let i=0;i<out.length;i+=200)await fs(ROOT+':commit',{writes:out.slice(i,i+200).map(x=>({delete:doc(u)+'/log/'+x.id}))});
+   await fs(ROOT+':commit',{writes:[{delete:doc(u)}]});await idt('delete',{idToken:await token()})}
+  catch(e){delete auth.pend;M=fresh(u);saveM();saveA();throw e}
+  auth=null;tok=null;M=fresh(null);saveM();saveA();closeSheet();set('');render();toast('Cuenta borrada. Tu progreso sigue en este móvil.')}
+ async function leave(){let ok=true;if(!auth.pend&&!auth.out)ok=await sync();const go=()=>{auth=null;tok=null;saveA();clearTimeout(tm);set('');render();toast('Sesión cerrada. Tu progreso sigue en este móvil.')};if(ok||auth?.out||auth?.pend)go();else toast('Hay cambios sin subir a tu cuenta.','Salir igualmente',go)}
+ function privacy(mail){sheet(`${head('Tus datos')}<p class="mut">Si creas una cuenta, Kalura guarda tu correo, tu personaje (con peso, altura y edad), tus respuestas al cuestionario inicial y tus entrenamientos, pruebas y molestias. Algunos son datos de salud y solo se suben si lo aceptas.</p>
+  <p class="mut">Se usan solo para guardar tu progreso y recuperarlo en otro móvil. No se venden ni se usan para publicidad. Los guarda Firebase, de Google, que actúa como proveedor: los entrenamientos y el perfil, en centros de datos de la Unión Europea; el correo de acceso puede tratarse también en Estados Unidos.</p>
+  <p class="mut">Puedes copiarlos o borrarlos cuando quieras desde Héroe: al borrar la cuenta se eliminan la cuenta y la copia. Sin cuenta, todo se queda en tu móvil.</p><button class="pri full mt" id="kcb">Volver</button>`);$('#kcb').onclick=()=>auth?closeSheet():open('alta',mail)}
+ const line=()=>state==='ok'&&M.at?`<span class="kcd ok"></span>Copia al día · ${new Date(M.at).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}`:`<span class="kcd ${state==='sync'?'':'no'}"></span>${{sync:'Guardando…',red:'Sin conexión. Se subirá cuando vuelva.',lleno:'Este móvil no tiene espacio libre.',err:'No hemos podido subirlo. Lo intentaremos de nuevo.'}[state]||'Pendiente de guardar'}`;
+ function card(){if(!on)return'';if(!auth)return`<div class="card"><h2 class="hh">Tu cuenta</h2><p class="mut">Ahora tu progreso solo está en este móvil. Crea una cuenta para no perderlo y seguir en cualquier otro.</p><button class="pri full" data-kco="alta">Crear cuenta</button><button class="full mt" data-kco="entrar">Ya tengo cuenta</button></div>`;
+  return`<div class="card"><h2 class="hh">Tu cuenta</h2><p style="margin:6px 0 0;overflow-wrap:anywhere"><b>${esc(auth.email)}</b></p>${auth.out?'<p class="mut">Tu sesión ha caducado. Entra otra vez para seguir guardando la copia.</p><button class="pri full" data-kco="entrar">Entrar</button>':auth.pend?'<p class="mut">Falta elegir qué progreso quieres usar.</p><button class="pri full" data-kco="pend">Elegir</button>':`<p class="note" id="kcst" style="margin:6px 0 0">${line()}</p>${auth.ver?'':'<p class="mut">Confirma tu correo con el enlace que te enviamos. Así podrás recuperar la cuenta si olvidas la contraseña.</p><button data-kco="mail">Reenviar correo</button>'}`}
+   <div class="chips mt">${auth.out||auth.pend?'':'<button data-kco="sync">Guardar ahora</button>'}<button data-kco="salir">Cerrar sesión</button><button data-kco="priv">Tus datos</button>${auth.pend?'':'<button data-kco="borrar">Borrar cuenta</button>'}</div>${rd(BK)?'<button class="kcl mt" data-kco="antes">Copiar lo que había antes en este móvil</button>':''}</div>`}
+ const nudge=()=>on&&!auth&&S.log.some(e=>!e.seed)&&!localStorage.getItem('gesta.nonube')?`<div class="card"><h2 class="hh">No pierdas tu progreso</h2><p class="mut">Ahora solo está en este móvil. Con una cuenta gratuita lo recuperas en cualquier otro.</p><div class="go1"><button class="pri" data-kco="alta">Crear cuenta</button><button data-kco="luego">Ahora no</button></div></div>`:'';
+ const act={sync:async()=>{const ok=await sync();toast(ok?'Tu copia está al día':'No se ha podido guardar ahora. Lo reintentaremos.')},salir:leave,priv:()=>privacy(),
+  pend:async()=>{try{done(await ask());render()}catch(e){toast(say(e))}},mail:async()=>{try{await idt('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:await token()});toast('Correo enviado. Mira también en spam.')}catch(e){toast(say(e))}},
+  luego:()=>{try{localStorage.setItem('gesta.nonube','1')}catch(e){}render()},antes:async()=>{try{await navigator.clipboard.writeText(localStorage.getItem(BK));toast('Copiado. Puedes pegarlo en Restaurar copia.')}catch(e){toast('No se pudo copiar')}}};
+ if(on){document.addEventListener('click',e=>{const b=e.target.closest?.('[data-kco]');if(!b)return;const k=b.dataset.kco;act[k]?act[k]():open(k)});
+  addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(document.hidden?again||tm:Date.now()-M.at>60000)sync()});setTimeout(()=>{set(auth?.out?'out':'');sync()},0)}
+ return{on,touch,gone,card,nudge,open,sync,get auth(){return auth}}})();
 
 /* ---------- Avatar ---------- */
 function avatar(p,tier){
@@ -882,7 +1181,7 @@ const DEMO={name:'',sex:'f',skin:1,hs:'recogido',hc:0,h:168,w:60,cls:'acrobata'}
 const TEST=[['push','¿Cuántas flexiones seguidas haces?',['Ninguna','Con rodillas','1-9','10 o más']],['sq','¿Cuántas sentadillas seguidas?',['Menos de 10','10-19','20 o más']],['fold','De pie y con piernas rectas, ¿tocas el suelo?',['No llego','Con los dedos','Con las palmas']]];
 const TEST_STEPS={push:[[],[0,1,2],[0,1,2,3],[0,1,2,3,4]],sq:[[],[],[0]],fold:[[],[0],[0,1]]},TEST_SK={push:'flexion',sq:'pistol',fold:'pinza'};
 let view=(location.hash||'').slice(1).split('/')[0],initSk=(location.hash||'').slice(1).split('/')[1],onb={step:0,goal:null,lvl:1,days:3,parq:[],t:{}},busy=false;if(!VIEWS.some(v=>v[0]===view))view='hoy';
-let ignorePop=false;addEventListener('popstate',()=>{if(ignorePop){ignorePop=false;return}if(LV){lvBack();return}const ov=$('#modal').classList.contains('show')||$('#sheet').classList.contains('show');if(ov){$('#modal').classList.remove('show');closeSheet();return}let [v,k]=location.hash.slice(1).split('/');if(!v)v='hoy';if(!VIEWS.some(x=>x[0]===v))return;const nk=v==='habilidades'&&SKILLS[k]?k:null;if(v!==view||nk!==selSk){view=v;selSk=nk;if(nk)selDisc=SKILLS[nk].d;$('#modal').classList.remove('show');closeSheet();render()}});
+let ignorePop=false;addEventListener('popstate',()=>{if(ignorePop){ignorePop=false;return}if(LV){lvBack();return}if(muO){muBack();return}const ov=$('#modal').classList.contains('show')||$('#sheet').classList.contains('show');if(ov){$('#modal').classList.remove('show');closeSheet();return}let [v,k]=location.hash.slice(1).split('/');if(!v)v='hoy';if(!VIEWS.some(x=>x[0]===v))return;const nk=v==='habilidades'&&SKILLS[k]?k:null;if(v!==view||nk!==selSk){view=v;selSk=nk;if(nk)selDisc=SKILLS[nk].d;$('#modal').classList.remove('show');closeSheet();render()}});
 const SCR={};const go=v=>{SCR[view]=scrollY;const same=v===view;view=v;selSk=v==='habilidades'?selSk:null;try{if(location.hash!=='#'+v)history.pushState(null,'','#'+v)}catch(e){}render();scrollTo(0,same?0:SCR[v]||0)};
 const reqOk=(r,P)=>!r||(typeof r==='string'?P[r]?.power:r.every(([id,n])=>P[id]?.done.has(n-1)));
 const reqTxt=r=>typeof r==='string'?'el poder '+SKILLS[r].n:r.map(([id,n])=>`${SKILLS[id].n} (paso ${n})`).join(', ');
@@ -908,7 +1207,7 @@ function hoyView(D){const p=S.profile,k=dkey(Date.now()),today=S.log.filter(e=>e
  const rh=p.remH;const remind=rh!=null&&!trainedToday&&h>=rh?`<div class="card remind"><b>Es tu hora de entrenar</b><p>${D.st?`Tu racha de ${D.st} ${D.st===1?"día":"días"} te espera.`:"Empieza hoy una nueva racha."} Con una sesión corta basta.</p></div>`:"";
  const lastS=[...S.log].reverse().find(e=>e.kind!=='trial'),gap=lastS?Math.floor((Date.now()-lastS.ts)/864e5):0;const back=gap>=4&&!trainedToday?`<div class="card back2"><b>¡Qué bien verte de vuelta!</b><p class="mut" style="margin:4px 0 0">Han pasado ${gap} días. Sin culpa: tu progreso sigue intacto. Empieza suave, 10 minutos cuentan.</p></div>`:'';
  return `<div><p class="hi">${hi} · ${new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})}</p><h1 class="vt">Hoy</h1></div>${miniHero(D)}${resumeCard()}${back}${remind}
-  ${dlCard()}${mission}
+  ${dlCard()}${mission}${Cloud.nudge()}${muCard(D)}
  <div class="two"><div class="card"><h2 class="hh">Misiones de hoy</h2><div class="mt">${qs.map(q=>{const v=Math.min(q.goal,q.f(today)),ok=claimed.has(q.id)||v>=q.goal;return `<div class="q ${ok?'done':''}"><div class="dot"></div><div><span>${q.t}</span><div class="note">${ok?'Completada':v+' / '+q.goal} · ${Math.round((q.xp||40)*(1+D.fx.quest))} XP</div></div></div>`}).join('')}</div></div>
  <div class="card boss"><div class="note">Jefe de la semana</div><h3>${b.name}</h3><div class="row"><span>${dead?'Derrotado':'Vida'}</span><span>${Math.max(0,b.hp-dmg)} / ${b.hp}</span></div><div class="bar hp"><i style="width:${Math.max(0,(b.hp-dmg)/b.hp*100)}%"></i></div>
  <p class="note mt">${dead?'Has vencido. Un nuevo enemigo llegará el lunes.':`Cada minuto entrenado y cada prueba superada le hacen daño. Quedan ${left} ${left===1?'día':'días'}. Recompensa: 150 XP.`}</p></div></div>
@@ -968,7 +1267,7 @@ function heroView(D){const p=S.profile,c=CLASSES[p.cls];
  return `<h1 class="vt">Tu héroe</h1>${heroCard(D,true)}<div class="card"><h2 class="hh">Atributos</h2><div class="attrs">${Object.keys(ATTR).map(a=>{const v=10+Math.floor(D.at[a]);const mx=Math.max(20,...Object.keys(ATTR).map(k=>10+Math.floor(D.at[k])));return `<div class="attr"><span>${ATTR[a]}</span><div class="bar"><i style="width:${v/mx*100}%"></i></div><b>${v}</b></div>`}).join('')}</div></div>
  <div class="card"><h2 class="hh">Equipo y clase</h2><p class="mut">${c.n}: ${c.d}</p><p class="mut">Título: <b style="color:var(--ink)">${D.title}</b>${TITLES.find(t=>t[0]>D.L)?` · Siguiente en el nivel ${TITLES.find(t=>t[0]>D.L)[0]}: ${TITLES.find(t=>t[0]>D.L)[1]}`:''}</p><p class="mut">Equipo actual: <b style="color:var(--ink)">${D.gear}</b>${GEAR.find(g=>g[0]>D.L)?` · Siguiente en el nivel ${GEAR.find(g=>g[0]>D.L)[0]}: ${GEAR.find(g=>g[0]>D.L)[1]}`:''}</p><button id="edit">Editar personaje</button></div>
  <div class="card"><h2 class="hh">Invita a tus amigos</h2><p class="mut">Entrenar acompañado engancha más. Comparte tu enlace personal.</p><div class="inv"><code>${APP_URL}?ref=${p.code||""}</code><button id="invb" class="pri">Compartir enlace</button></div></div>
- <div class="card"><h2 class="hh">Ajustes y datos</h2><label for="remh">Recordatorio diario</label><select id="remh"><option value="">Sin recordatorio</option>${[7,8,13,17,18,19,20,21].map(x=>`<option value="${x}" ${p.remH===x?"selected":""}>A las ${x}:00</option>`).join("")}</select><p class="note">Te lo recordamos en Hoy y, si lo permites, con una notificación mientras la app esté abierta.</p><p class="saveinfo mt">${esc(saveTxt)}</p><p class="mut">Puedes copiar una copia de seguridad o restaurarla.</p><div class="chips"><button id="exp">Copiar copia de seguridad</button><button id="imp">Restaurar copia</button></div><textarea id="impt" hidden rows="4" placeholder="Pega aquí tu copia de seguridad"></textarea><button id="impgo" class="pri mt" hidden>Restaurar</button></div>`}
+ ${Cloud.card()}<div class="card"><h2 class="hh">Ajustes y datos</h2><label for="remh">Recordatorio diario</label><select id="remh"><option value="">Sin recordatorio</option>${[7,8,13,17,18,19,20,21].map(x=>`<option value="${x}" ${p.remH===x?"selected":""}>A las ${x}:00</option>`).join("")}</select><p class="note">Te lo recordamos en Hoy y, si lo permites, con una notificación mientras la app esté abierta.</p><p class="saveinfo mt">${esc(saveTxt)}</p><p class="mut">Puedes copiar una copia de seguridad o restaurarla.</p><div class="chips"><button id="exp">Copiar copia de seguridad</button><button id="imp">Restaurar copia</button></div><textarea id="impt" hidden rows="4" placeholder="Pega aquí tu copia de seguridad"></textarea><button id="impgo" class="pri mt" hidden>Restaurar</button></div>`}
 function achs(D){const ds=new Set(S.log.map(e=>e.d).filter(Boolean));const T=(n,d,c,g)=>[n,d,c>=g,Math.min(c,g),g];return[
  T('Primer paso','Crea tu héroe',S.profile?1:0,1),T('Primera sangre','Registra tu primer entrenamiento',S.log.some(e=>e.kind!=='trial')?1:0,1),T('Constante','Racha de 3 días',D.st,3),T('Implacable','Racha de 7 días',D.st,7),T('Inquebrantable','Racha de 30 días',D.st,30),
  T('Escudero','Alcanza el nivel 5',D.L,5),T('Veterano','Alcanza el nivel 12',D.L,12),T('Leyenda','Alcanza el nivel 30',D.L,30),
@@ -983,7 +1282,7 @@ function chronView(D){const a=achs(D),got=a.filter(x=>x[2]).length,L=[...S.log].
  <div class="card"><h2 class="hh">Historial</h2>${L.length?`<ul class="log mt">${L.map(e=>`<li><div>${e.kind==='trial'?`<b>${e.pass?'Prueba superada':'Intento'}: ${esc(SKILLS[e.sk]?.st[e.step]?.[0]||'')}</b> · ${esc(e.val)} ${({rep:'reps',s:'s',cm:'cm',kg:'kg',kge:'kg (máx. est.)',min:'min',km:'km',t5:'min',t10:'min',tl:'min',xh:'× hombros'})[SKILLS[e.sk]?.st[e.step]?.[1]]||''}`:`<b>${DISC[e.d]?.n||e.d}</b> · ${e.min} min · ${INT[e.int]?.[0]||''}`}<small>${new Date(e.ts).toLocaleString('es-ES',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · +${(e.xp||0)+(e.qx||0)+(e.bx||0)} XP${e.boss?' · Jefe derrotado':''}${e.note?' · '+esc(e.note):''}</small>${e.ex?.length?`<details class="lvd"><summary>Ver series</summary>${e.ex.map(x=>`<p><b>${esc(x.n)}</b>: ${esc(exTxt(x))}</p>`).join('')}</details>`:''}</div><button class="del" data-del="${esc(e.id)}">Borrar</button></li>`).join('')}</ul>`:'<p class="mut">Aún no hay nada. Pulsa + para registrar tu primer entrenamiento.</p>'}</div>`}
 /* ---------- Bienvenida ---------- */
 function onbView(){const s=onb.step,dots=`<div class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div>`;
- if(s===0)return `<div class="onb">${dots}<div class="card hero intro"><div class="wm" aria-label="Kalura">Kalura</div><div class="stage s3 intro3d" id="ob3">${avatar(DEMO,1)}</div><h1 style="font-size:40px">Entrena como en un juego de rol</h1><p>Cada sesión da experiencia a tu héroe. Consigue poderes reales, como el split, el pino o tu primera dominada, superando progresiones guiadas.</p><button class="pri cream full" data-n="1">Empezar</button></div></div>`;
+ if(s===0)return `<div class="onb">${dots}<div class="card hero intro"><div class="wm" aria-label="Kalura">Kalura</div><div class="stage s3 intro3d" id="ob3">${avatar(DEMO,1)}</div><h1 style="font-size:40px">Entrena como en un juego de rol</h1><p>Cada sesión da experiencia a tu héroe. Consigue poderes reales, como el split, el pino o tu primera dominada, superando progresiones guiadas.</p><button class="pri cream full" data-n="1">Empezar</button>${Cloud.on&&!Cloud.auth?'<button class="full kco1" data-kco="entrar">Ya tengo cuenta</button>':''}</div></div>`;
  if(s===1)return `<div class="onb">${dots}<h1 style="font-size:28px">¿Qué quieres conseguir?</h1><div class="classes mt">${[['flexibilidad','Ser más flexible','Split, puente, contorsión'],['calistenia','Dominar mi peso','Flexiones, dominadas, planche'],['gimnasia','Moverme como un acróbata','Pino, rueda, mortal'],['fuerza','Ganar fuerza','Sentadilla, peso muerto, press'],['carrera','Correr más','5K, 10K, maratón'],['otros','Estar en forma','Plancha, comba, natación']].map(([k,n,d])=>`<button class="cls" data-goal="${k}" aria-pressed="${onb.goal===k}"><b>${n}</b><small>${d}</small></button>`).join('')}</div><button class="pri full mt" data-n="2" ${onb.goal?'':'disabled'}>Continuar</button></div>`;
  if(s===2)return `<div class="onb">${dots}<h1 style="font-size:28px">Prueba de nivel</h1><p class="mut">Dos minutos para colocarte en el árbol. Si no lo sabes, pruébalo ahora: hazlo con calma y sin forzar.</p>${TEST.map(([id,q,opts])=>`<div class="tq"><label>${q}</label><div class="seg" style="grid-template-columns:repeat(${opts.length},minmax(0,1fr))">${opts.map((o,i)=>`<button data-tq="${id}" data-v="${i}" aria-pressed="${onb.t[id]===i}">${o}</button>`).join('')}</div></div>`).join('')}<label class="mt">Días por semana que quieres entrenar</label><div class="seg" style="grid-template-columns:repeat(5,minmax(0,1fr))">${[2,3,4,5,6].map(n=>`<button data-days="${n}" aria-pressed="${onb.days===n}">${n}</button>`).join('')}</div><button class="pri full mt" data-n="3">Continuar</button><button class="back full" data-n="1">Atrás</button></div>`;
  if(s===3){const any=onb.parq.some(Boolean);return `<div class="onb">${dots}<h1 style="font-size:28px">Antes de empezar, tu salud</h1><p class="mut">Cuestionario PAR-Q. Responde con sinceridad.</p>${PARQ.map((q,i)=>`<div class="pq"><span>${q}</span><div class="seg" style="grid-template-columns:1fr 1fr;min-width:130px"><button data-pq="${i}" data-v="0" aria-pressed="${onb.parq[i]===false}">No</button><button data-pq="${i}" data-v="1" aria-pressed="${onb.parq[i]===true}">Sí</button></div></div>`).join('')}
@@ -1036,7 +1335,7 @@ function bindOnb(){document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()
  document.querySelectorAll('[data-pq]').forEach(b=>b.onclick=()=>{onb.parq[+b.dataset.pq]=b.dataset.v==='1';render()});
  if(onb.step>=4)bindCreate()}
 /* ---------- Render principal ---------- */
-function render(){if(LV)return;const app=$('#app'),nav=$('#nav'),fab=$('#fab');if(S.profile&&!draft&&!validProfile(S.profile)){S.profile={...S.profile,cls:CLASSES[S.profile.cls]?S.profile.cls:'asceta',sex:['f','m'].includes(S.profile.sex)?S.profile.sex:'f'}}if(S.profile&&!draft)S.log=S.log.filter(e=>e.kind==='trial'?SKILLS[e.sk]?.st[e.step]:DISC[e.d]&&INT[e.int]);
+function render(){if(LV||muO)return;const app=$('#app'),nav=$('#nav'),fab=$('#fab');if(S.profile&&!draft&&!validProfile(S.profile)){S.profile={...S.profile,cls:CLASSES[S.profile.cls]?S.profile.cls:'asceta',sex:['f','m'].includes(S.profile.sex)?S.profile.sex:'f'}}if(S.profile&&!draft)S.log=S.log.filter(e=>e.kind==='trial'?SKILLS[e.sk]?.st[e.step]:DISC[e.d]&&INT[e.int]);
  if(!S.profile||draft){nav.hidden=fab.hidden=true;if(S.profile){app.innerHTML=createView();bindCreate()}else{app.innerHTML=onbView();bindOnb();const o=$('#ob3');if(o&&mount3d(o,DEMO,1)){H3.pose='gimnasia';H3.dirty=1}else H3.pose='idle'}return}
  nav.hidden=fab.hidden=false;const D=derive();
  const nb=([k,n])=>`<button data-view="${k}" ${view===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg><span>${n}</span></button>`;nav.innerHTML=VIEWS.slice(0,2).map(nb).join('')+'<button class="plus" id="navplus" aria-label="Registrar entrenamiento">+</button>'+VIEWS.slice(2).map(nb).join('');$('#navplus').onclick=()=>openLog();
@@ -1050,6 +1349,7 @@ function weekly(D){if(sumShown)return;const wk=weekKey(Date.now()),pw=addDays(wk
  const m=$('#modal');$('#mcard').innerHTML=`<div class="burst" aria-hidden="true"></div><div class="note">Resumen de la semana pasada</div><h2 class="mt" style="font-size:30px">${days} ${days===1?'día':'días'} entrenando</h2><div class="rr" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;text-align:left">${[['Minutos',min],['XP ganada',xp],['Pruebas superadas',pass],['Jefe',boss?'Derrotado':'Escapó']].map(([k,v])=>`<div class="card" style="padding:12px;background:var(--pan2);border:0"><div class="note">${k}</div><b style="font-size:22px">${v}</b></div>`).join('')}</div><p class="mut mt">${boss?`Venciste a ${esc(b.name)}.`:'Esta semana hay un nuevo jefe. ¡A por él!'} ${days>=(p.days||3)?'Cumpliste tu objetivo de días.':`Tu objetivo son ${p.days||3} días por semana.`}</p><button class="pri full mt" id="mclose">Empezar la semana</button>`;m.classList.add('show');$('#mclose').onclick=()=>m.classList.remove('show')}
 /* ---------- Eventos ---------- */
 function bindMain(D){
+ {const m=$('[data-mu]');if(m)m.onclick=muOpen}
  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view));
  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{selSk=b.dataset.open;selDisc=SKILLS[selSk].d;go('habilidades')});
  document.querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>openLog({d:b.dataset.quick,sk:b.dataset.qsk}));{const a=$('#dlon'),b=$('#dlno'),c=$('#dloff');if(a)a.onclick=()=>setDl(true);if(b)b.onclick=()=>setDl(false);if(c)c.onclick=()=>setDl(false)}
@@ -1127,7 +1427,7 @@ function showResult(D,A,g,lia){const wk=weekKey(Date.now()),b=bossFor(wk),dm=S.l
  const sh=$('#sheet');sh.innerHTML=`<div class="sheetc res" role="dialog" aria-modal="true" aria-label="Resultado"><div class="grab"></div><p class="note" style="margin:6px 0">Sesión registrada</p><div class="big" id="rxp">+0</div><p class="mut" style="margin:4px 0 0">XP ganada</p>
  <div class="rr"><div><div class="row"><span>${up?'¡Nivel '+A.L+'!':'Nivel '+A.L}</span><span>${A.rem} / ${A.need} XP</span></div><div class="bar"><i id="rbx" style="width:${up?0:D.rem/D.need*100}%"></i></div></div>
  <div class="shake"><div class="row"><span>${esc(b.name)} ${g.boss?'· ¡Derrotado!':''}</span><span>−${g.dmg}</span></div><div class="bar hp"><i id="rbb" style="width:${hpB/b.hp*100}%"></i></div></div></div>
- <div class="chips mt" style="justify-content:center"><span class="pill"><span class="flame" aria-hidden="true">🔥</span> Racha ${A.st} ${A.st===1?'día':'días'}</span>${g.q?.length?`<span class="pill">✓ ${g.q.length} ${g.q.length===1?'misión':'misiones'}</span>`:''}</div>
+ <div class="chips mt" style="justify-content:center"><span class="pill"><span class="flame" aria-hidden="true">🔥</span> Racha ${A.st} ${A.st===1?'día':'días'}</span>${g.q?.length?`<span class="pill">✓ ${g.q.length} ${g.q.length===1?'misión':'misiones'}</span>`:''}${muNuevos(D,A).slice(0,1).map(c=>`<span class="pill">Nuevo capítulo: ${c.t}</span>`).join('')}</div>
  <button class="pri full mt" id="rok">${up?'Ver mi nuevo nivel':lia?'Seguir':'Genial'}</button></div>`;
  sh.classList.add('show');buzz();const t0=performance.now(),el=$('#rxp');const tick=t=>{const k=Math.min(1,(t-t0)/900);el.textContent='+'+Math.round(tot*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{$('#rbx').style.width=A.rem/A.need*100+'%';$('#rbb').style.width=hpA/b.hp*100+'%'}));
@@ -1330,7 +1630,7 @@ function celebrate(title,text,share){const m=$('#modal'),p=S.profile;$('#mcard')
   try{const dl=window.claude?.use?await window.claude.use('downloads'):null;if(dl){await dl.save({filename:f.name,data:blob});toast('Imagen guardada');return}if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;document.body.appendChild(a);a.click();a.remove();toast('Imagen descargada');return}throw 0}catch(e){if(e?.code==='declined')return;try{await navigator.clipboard.writeText(txt);toast('Texto copiado para compartir')}catch(_){toast(txt)}}};
  else if(sb)sb.onclick=async()=>{const txt=/^Nivel/.test(title)?`He subido al ${title.toLowerCase()} en Kalura, el entrenamiento que se juega como un RPG. ${APP_URL}`:`He conseguido el poder ${title} en Kalura (nivel ${derive().L}).`;try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){}try{await navigator.clipboard.writeText(txt);toast('Texto copiado para compartir')}catch(e){toast(txt)}}}
 function levelUp(D){const nt=TITLES.find(t=>t[0]>D.L);celebrate('Nivel '+D.L,`${TITLES.some(t=>t[0]===D.L)?`Ahora eres ${D.title}.`:nt?`El título de ${nt[1]} llega en el nivel ${nt[0]}.`:`Sigues siendo ${D.title}.`}${GEAR.some(g=>g[0]===D.L)?' Nuevo equipo: '+D.gear+'.':''}`)}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(LV&&!$('#sheet').classList.contains('show')){lvBack();return}$('#modal').classList.remove('show');closeSheet()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(muO){muBack();return}if(LV&&!$('#sheet').classList.contains('show')){lvBack();return}$('#modal').classList.remove('show');closeSheet()}});
 $('#fab').onclick=()=>openLog();
 {let was={modal:false,sheet:false};const obs=new MutationObserver(()=>{for(const id of ['modal','sheet']){const el=$('#'+id),on=el.classList.contains('show');if(on&&!was[id]){if(!(history.state&&history.state.ov))try{history.pushState({ov:1},'',location.href)}catch(e){}
    if(id==='modal'){const h=$('#mcard').querySelector('h2');if(h){h.id='mtitle';$('#mcard').setAttribute('aria-labelledby','mtitle')}}setTimeout(()=>{const f=el.querySelector('#mclose')||el.querySelector('#rok')||el.querySelector('.pri')||el.querySelector('button');if(f&&!el.contains(document.activeElement))f.focus()},80)}
@@ -1338,7 +1638,7 @@ $('#fab').onclick=()=>openLog();
  obs.observe($('#modal'),{attributes:true,attributeFilter:['class']});obs.observe($('#sheet'),{attributes:true,attributeFilter:['class']})}
 render();
 try{const dc=new URLSearchParams(location.search).get('demoCard');if(dc&&SKILLS[dc]&&S.profile)setTimeout(()=>celebrate(SKILLS[dc].n,'Vista previa de la tarjeta para compartir.',dc),2500)}catch(e){}
-{const ld=()=>{const t=document.createElement('script');t.src='vendor/three.min.js';t.onload=()=>{const rr=()=>{if(LV){lvDemo='';const l3=$('#live .lv3');if(l3)l3.innerHTML='';lvStage();return}if(!$('#modal').classList.contains('show')&&!$('#sheet').classList.contains('show'))render()};if(window.claude&&!window.__g3shim){window.__g3shim=1;const of=window.fetch.bind(window);window.fetch=(u,o)=>{const x=String(u);if(/heroe_[fm][012]\.bin(\?|$)/.test(x))return of(x.replace(/\.bin(\?|$)/,'.b64.txt$1'),o).then(r=>{if(!r.ok)return r;return r.text().then(t=>of('data:application/octet-stream;base64,'+t.trim())).then(r2=>r2.arrayBuffer()).then(b=>new Response(b,{status:200,headers:{'content-type':'application/octet-stream'}}))});return of(u,o)}}const g=document.createElement('script');g.src='3d/gesta3d.js';g.onload=()=>{try{if(window.Gesta3D&&Gesta3D.init())useG3()}catch(e){}rr()};g.onerror=rr;document.head.appendChild(g)};document.head.appendChild(t)};(window.requestIdleCallback||setTimeout)(ld,{timeout:600})}
+{const ld=()=>{const t=document.createElement('script');t.src='vendor/three.min.js';t.onload=()=>{const rr=()=>{if(muO)return;if(LV){lvDemo='';const l3=$('#live .lv3');if(l3)l3.innerHTML='';lvStage();return}if(!$('#modal').classList.contains('show')&&!$('#sheet').classList.contains('show'))render()};if(window.claude&&!window.__g3shim){window.__g3shim=1;const of=window.fetch.bind(window);window.fetch=(u,o)=>{const x=String(u);if(/heroe_[fm][012]\.bin(\?|$)/.test(x))return of(x.replace(/\.bin(\?|$)/,'.b64.txt$1'),o).then(r=>{if(!r.ok)return r;return r.text().then(t=>of('data:application/octet-stream;base64,'+t.trim())).then(r2=>r2.arrayBuffer()).then(b=>new Response(b,{status:200,headers:{'content-type':'application/octet-stream'}}))});return of(u,o)}}const g=document.createElement('script');g.src='3d/gesta3d.js';g.onload=()=>{try{if(window.Gesta3D&&Gesta3D.init())useG3()}catch(e){}rr()};g.onerror=rr;document.head.appendChild(g)};document.head.appendChild(t)};(window.requestIdleCallback||setTimeout)(ld,{timeout:600})}
 }
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script>
