@@ -48,7 +48,11 @@ jobs:
         with: { name: arranque-android, path: movil/arranque/ }
 
   ios:
-    runs-on: xcode-27
+    strategy:
+      fail-fast: false
+      matrix:
+        maquina: [xcode-27, macos-26]
+    runs-on: ${{ matrix.maquina }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
@@ -59,12 +63,11 @@ jobs:
       - name: Compilar
         working-directory: movil/ios/App
         run: |
-          set -o pipefail
           xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
-            build | tail -60
+            build >compilar.log 2>&1 || { grep -E 'error:' compilar.log | sort -u | head -8 | sed 's/^/::error::/'; tail -40 compilar.log; exit 1; }
       - name: Arrancar en un simulador
         run: scripts/arranque-ios.sh
       - uses: actions/upload-artifact@v7
         if: always()
-        with: { name: arranque-ios, path: movil/arranque/ }
+        with: { name: 'arranque-ios-${{ matrix.maquina }}', path: movil/arranque/ }

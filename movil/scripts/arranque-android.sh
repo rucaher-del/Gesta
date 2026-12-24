@@ -22,7 +22,7 @@ timeout 240 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" !
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 adb logcat -c
 adb shell am start -W -n com.kalurafit.app/.MainActivity
-sleep 40
+sleep 100 # sin tarjeta gráfica, el héroe 3D tarda más de medio minuto en salir
 adb exec-out screencap -p >arranque/android.png
 adb logcat -d >arranque/registro.txt
 errores=$(grep -E 'AndroidRuntime.*(FATAL|com\.kalurafit)|Capacitor.*(\[nativo\]|Uncaught|Msg: .*Error)' arranque/registro.txt | head -5 || true)
