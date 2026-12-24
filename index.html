@@ -1587,7 +1587,7 @@ function lvOpen(){let el=$('#live');if(!el){el=document.createElement('div');el.
  el.innerHTML='<div class="lvs"><div class="lvh"></div><div class="lv3"></div></div><div class="lvp"></div><div class="sr" aria-live="polite" id="lvsay"></div>';
  if(!(history.state&&history.state.ov))try{history.pushState({ov:1},'',location.href)}catch(e){}
  // El panel cambia de alto entre fases: se reencuadra el héroe para que no salga deformado.
- if(window.ResizeObserver){lvRO?.disconnect();const l3=el.querySelector('.lv3');lvRO=new ResizeObserver(()=>{const G=window.Gesta3D;if(LV&&G&&l3.querySelector('canvas'))try{G.mount(l3,S.profile,'low')}catch(e){}});lvRO.observe(l3)}
+ if(window.ResizeObserver){lvRO?.disconnect();const l3=el.querySelector('.lv3');lvRO=new ResizeObserver(()=>{const G=window.Gesta3D;if(LV&&G&&l3.querySelector('canvas'))try{const J=window.Jefes?.activo;G.mount(l3,J?cbPf():S.profile,'low');if(J)Jefes.toma(l3,null,cbAire(l3))}catch(e){}});lvRO.observe(l3)}
  lvWake(true);clearInterval(lvTick);lvTick=setInterval(lvStep,200);lvPaint()}
 function lvClose(keepHist){clearInterval(lvTick);lvRO?.disconnect();lvWake(false);try{speechSynthesis.cancel()}catch(e){}LV=null;lvMenu=null;window.Jefes?.cerrar();lvSpeed(1);try{window.Gesta3D?.stopDemo()}catch(e){}
  const el=$('#live');el.hidden=true;el.innerHTML='';document.querySelector('.wrap').inert=false;$('#nav').inert=false;document.documentElement.style.overflow='';

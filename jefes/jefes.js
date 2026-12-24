@@ -236,7 +236,7 @@ const Jefes=window.Jefes={activo:false,JEFES,
   const e=monta(id,d);try{if(S.r.compileAsync)await Promise.race([S.r.compileAsync(e.sc,e.cam),new Promise(r=>setTimeout(r,2500))])}catch(_){}
   if(turno!==Jefes._t||!el.isConnected){desecha(e);return false}
   E=Object.assign(e,{el,modo,hp,t:0,cola:[],res:{},sac:0,emp:0,jc:null,jt:0,hk:'guardia',ht:0,ult:performance.now(),aire,pl:modo==='combate'?'base':'jefe',sig:7,furia:hp<.4&&hp>0,gira:0,lentos:0,nf:0});E.J.u.uH.value=cl(1-hp);if(hp<=0){E.caido=true;clip('cae');E.jt=9}
-  if(entra&&hp>0)clip('ruge');if(modo==='ficha'){const l=new T.PointLight('#ffe2c8',7,3.2,1.6);l.position.set(-.1,2.1,4.6);e.sc.add(l)}coge();return true},
+  if(entra&&hp>0)clip('ruge');if(modo!=='solo'){const f=modo==='ficha',l=new T.PointLight('#ffe2c8',f?7:9,f?3.2:3.4,1.6);l.position.set(f?-.1:-.5,f?2.1:2.2,f?4.6:4.2);e.sc.add(l)}coge();return true},
  suelta(){if(E&&Jefes.activo)deja()},
  toma(el,perfil,aire){if(!E)return false;if(aire)E.aire=aire;if(Jefes.activo&&el===S.el)return true;if(!G.mount(el,perfil||S.prof,'low'))return false;E.el=el;E.cola=[];E.ocup=0;E.hz=null;E.ek=null;E.lento=1;if(E.jc!=='cae')E.jc=null;E.hk='guardia';E.ht=0;E.pl=E.modo==='combate'?'base':'jefe';if(!Jefes.activo)coge();return true},
  /* una serie = un golpe. fuerza 0-1, hp = vida que queda (0-1), cae = el jefe se arrodilla */
