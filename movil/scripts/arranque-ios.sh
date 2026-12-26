@@ -16,10 +16,15 @@ for _ in $(seq 1 24); do
   sleep 10
   if grep -q '\[sonda\].*"lienzo":true' arranque/registro.txt; then break; fi
 done
-# Varias capturas: el simulador corta WebGL a menudo y una sola puede caer en medio de un corte.
-for n in 1 2 3 4; do
+for n in 1 2; do
   sleep 25
   xcrun simctl io "$ID" screenshot "arranque/ios-$n.png"
+done
+# Mata el proceso gráfico de WebKit, como hace iOS cuando falta memoria: el héroe tiene que volver entero.
+for n in 1 2; do
+  pkill -9 -f com.apple.WebKit.GPU && echo "::notice::Proceso gráfico cortado ($n)" || echo "::warning::No se encuentra el proceso gráfico de WebKit"
+  sleep 30
+  xcrun simctl io "$ID" screenshot "arranque/ios-corte-$n.png"
 done
 grep -o '\[sonda\].*' arranque/registro.txt | tail -12 | sed 's/^/::notice::/' || true
 xcrun simctl spawn "$ID" launchctl list | grep com.kalurafit.app
