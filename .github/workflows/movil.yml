@@ -48,11 +48,8 @@ jobs:
         with: { name: arranque-android, path: movil/arranque/ }
 
   ios:
-    strategy:
-      fail-fast: false
-      matrix:
-        maquina: [xcode-27, macos-26-intel]
-    runs-on: ${{ matrix.maquina }}
+    # Intel porque los Mac con Apple Silicon gratuitos se quedan en cola sin que GitHub los asigne
+    runs-on: macos-26-intel
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
@@ -60,6 +57,16 @@ jobs:
         with: { node-version: 24, cache: npm, cache-dependency-path: movil/package-lock.json }
       - run: npm ci
       - run: npm run sync -- ios
+      - name: Añadir la sonda de arranque
+        run: |
+          cat scripts/sonda.js >> ios/App/App/public/nativo.js
+          python3 - <<'PY'
+          import json
+          p = 'ios/App/App/capacitor.config.json'
+          c = json.load(open(p))
+          c['loggingBehavior'] = 'production'
+          json.dump(c, open(p, 'w'))
+          PY
       - name: Compilar
         working-directory: movil/ios/App
         run: |
@@ -70,4 +77,4 @@ jobs:
         run: scripts/arranque-ios.sh
       - uses: actions/upload-artifact@v7
         if: always()
-        with: { name: 'arranque-ios-${{ matrix.maquina }}', path: movil/arranque/ }
+        with: { name: arranque-ios, path: movil/arranque/ }
