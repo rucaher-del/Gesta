@@ -239,7 +239,9 @@ const Jefes=window.Jefes={activo:false,JEFES,
   E=Object.assign(e,{el,modo,hp,t:0,cola:[],res:{},sac:0,emp:0,jc:null,jt:0,hk:'guardia',ht:0,ult:performance.now(),aire,pl:modo==='combate'?'base':'jefe',sig:7,furia:hp<.4&&hp>0,gira:0,lentos:0,nf:0});E.J.u.uH.value=cl(1-hp);if(hp<=0){E.caido=true;clip('cae');E.jt=9}
   if(entra&&hp>0)clip('ruge');if(modo!=='solo'){const f=modo==='ficha',l=new T.PointLight('#ffe2c8',f?7:9,f?3.2:3.4,1.6);l.position.set(f?-.1:-.5,f?2.1:2.2,f?4.6:4.2);e.sc.add(l)}coge();return true},
  /* lo llama Gesta3D al recuperar WebGL: iOS borra los ImageBitmap y el mapa de entorno */
- repara(){for(const p of Object.values(tx))p.then(t=>t.userData.re()).catch(()=>{});if(E&&S)E.sc.environment=entorno(E.F)},
+ repara(){const e=E,l=Object.values(tx).map(p=>p.then(t=>t.userData.re()).catch(()=>{}));if(e&&S)e.sc.environment=entorno(e.F);
+  // en pausa el bucle no pinta: un fotograma cuando las texturas ya están
+  Promise.all(l).then(()=>{if(E&&E===e&&e.quieto&&Jefes.activo)S.r.render(e.sc,e.cam)})},
  suelta(){if(E&&Jefes.activo)deja()},
  toma(el,perfil,aire){if(!E)return false;if(aire)E.aire=aire;if(Jefes.activo&&el===S.el)return true;if(!G.mount(el,perfil||S.prof,'low'))return false;E.el=el;E.cola=[];E.ocup=0;E.hz=null;E.ek=null;E.lento=1;if(E.jc!=='cae')E.jc=null;E.hk='guardia';E.ht=0;E.pl=E.modo==='combate'?'base':'jefe';if(!Jefes.activo)coge();return true},
  /* una serie = un golpe. fuerza 0-1, hp = vida que queda (0-1), cae = el jefe se arrodilla */
