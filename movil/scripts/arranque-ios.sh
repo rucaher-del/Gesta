@@ -16,9 +16,12 @@ for _ in $(seq 1 24); do
   sleep 10
   if grep -q '\[sonda\].*"lienzo":true' arranque/registro.txt; then break; fi
 done
-sleep 20
-xcrun simctl io "$ID" screenshot arranque/ios.png
-grep -o '\[sonda\].*' arranque/registro.txt | tail -6 | sed 's/^/::notice::/' || true
+# Varias capturas: el simulador corta WebGL a menudo y una sola puede caer en medio de un corte.
+for n in 1 2 3 4; do
+  sleep 25
+  xcrun simctl io "$ID" screenshot "arranque/ios-$n.png"
+done
+grep -o '\[sonda\].*' arranque/registro.txt | tail -12 | sed 's/^/::notice::/' || true
 xcrun simctl spawn "$ID" launchctl list | grep com.kalurafit.app
 if ! grep -q '\[sonda\].*"lienzo":true' arranque/registro.txt; then
   echo "::error::El héroe 3D no se ha dibujado en 4 minutos"
