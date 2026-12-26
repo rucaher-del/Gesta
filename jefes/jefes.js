@@ -17,7 +17,8 @@ const JEFES={
 /* ---------- carga ---------- */
 const datos={},tx={};
 const trae=(n,c)=>fetch(BASE+n).then(r=>{if(!r.ok)throw new Error(n+' '+r.status);return c==='j'?r.json():r.blob()});
-function tex(n,srgb,rep){return tx[n]||(tx[n]=trae(n).then(b=>createImageBitmap(b,{premultiplyAlpha:'none',colorSpaceConversion:'none'}).catch(()=>createImageBitmap(b))).then(im=>{const t=new T.Texture(im);t.flipY=false;t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=4;t.minFilter=T.LinearMipmapLinearFilter;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;t.needsUpdate=true;return t}).catch(e=>{delete tx[n];throw e}))}
+const bmp=b=>createImageBitmap(b,{premultiplyAlpha:'none',colorSpaceConversion:'none'}).catch(()=>createImageBitmap(b));
+function tex(n,srgb,rep){return tx[n]||(tx[n]=trae(n).then(b=>bmp(b).then(im=>[im,b])).then(([im,b])=>{const t=new T.Texture(im);t.userData.re=()=>bmp(b).then(n=>{t.image=n;t.needsUpdate=true});t.flipY=false;t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=4;t.minFilter=T.LinearMipmapLinearFilter;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;t.needsUpdate=true;return t}).catch(e=>{delete tx[n];throw e}))}
 const b64=(s,C)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new C(u.buffer)};
 function carga(id){return datos[id]||(datos[id]=Promise.all([trae(id+'.json','j'),tex(id+'_c.webp',1),tex(id+'_n.webp'),tex(id+'_o.webp'),tex('suelo_'+id+'_c.webp',1,1),tex('suelo_'+id+'_n.webp',0,1),tex('fondo_'+id+'.webp',1,1)]).then(([j,c,n,o,sc,sn,f])=>({j,c,n,o,sc,sn,f})).catch(e=>{delete datos[id];throw e}))}
 /* ---------- malla del jefe ---------- */
@@ -237,6 +238,8 @@ const Jefes=window.Jefes={activo:false,JEFES,
   if(turno!==Jefes._t||!el.isConnected){desecha(e);return false}
   E=Object.assign(e,{el,modo,hp,t:0,cola:[],res:{},sac:0,emp:0,jc:null,jt:0,hk:'guardia',ht:0,ult:performance.now(),aire,pl:modo==='combate'?'base':'jefe',sig:7,furia:hp<.4&&hp>0,gira:0,lentos:0,nf:0});E.J.u.uH.value=cl(1-hp);if(hp<=0){E.caido=true;clip('cae');E.jt=9}
   if(entra&&hp>0)clip('ruge');if(modo!=='solo'){const f=modo==='ficha',l=new T.PointLight('#ffe2c8',f?7:9,f?3.2:3.4,1.6);l.position.set(f?-.1:-.5,f?2.1:2.2,f?4.6:4.2);e.sc.add(l)}coge();return true},
+ /* lo llama Gesta3D al recuperar WebGL: iOS borra los ImageBitmap y el mapa de entorno */
+ repara(){for(const p of Object.values(tx))p.then(t=>t.userData.re()).catch(()=>{});if(E&&S)E.sc.environment=entorno(E.F)},
  suelta(){if(E&&Jefes.activo)deja()},
  toma(el,perfil,aire){if(!E)return false;if(aire)E.aire=aire;if(Jefes.activo&&el===S.el)return true;if(!G.mount(el,perfil||S.prof,'low'))return false;E.el=el;E.cola=[];E.ocup=0;E.hz=null;E.ek=null;E.lento=1;if(E.jc!=='cae')E.jc=null;E.hk='guardia';E.ht=0;E.pl=E.modo==='combate'?'base':'jefe';if(!Jefes.activo)coge();return true},
  /* una serie = un golpe. fuerza 0-1, hp = vida que queda (0-1), cae = el jefe se arrodilla */
