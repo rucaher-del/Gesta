@@ -1,0 +1,80 @@
+# Compila Kalura para Android e iOS y comprueba que arranca en un simulador de cada uno.
+name: App móvil
+
+on:
+  pull_request:
+    paths: ['movil/**', '.github/workflows/movil.yml']
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: movil-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: movil
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: movil/package-lock.json }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci
+      - run: npm test
+      - run: npm run sync -- android
+      - name: Compilar
+        working-directory: movil/android
+        env:
+          NUM_BUILD: ${{ github.run_number }}
+        run: ./gradlew --no-daemon assembleDebug bundleRelease
+      - uses: actions/upload-artifact@v7
+        with:
+          name: kalura-android-prueba
+          path: movil/android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Arrancar en un simulador
+        run: scripts/arranque-android.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: arranque-android, path: movil/arranque/ }
+
+  ios:
+    # Intel porque los Mac con Apple Silicon gratuitos se quedan en cola sin que GitHub los asigne
+    runs-on: macos-26-intel
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: movil/package-lock.json }
+      - run: npm ci
+      - run: npm run sync -- ios
+      - name: Añadir la sonda de arranque
+        run: |
+          cat scripts/sonda.js >> ios/App/App/public/nativo.js
+          python3 - <<'PY'
+          import json
+          p = 'ios/App/App/capacitor.config.json'
+          c = json.load(open(p))
+          c['loggingBehavior'] = 'production'
+          json.dump(c, open(p, 'w'))
+          PY
+      - name: Compilar
+        working-directory: movil/ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
+            build >compilar.log 2>&1 || { grep -E 'error:' compilar.log | sort -u | head -8 | sed 's/^/::error::/'; tail -40 compilar.log; exit 1; }
+      - name: Arrancar en un simulador
+        run: scripts/arranque-ios.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: arranque-ios, path: movil/arranque/ }
