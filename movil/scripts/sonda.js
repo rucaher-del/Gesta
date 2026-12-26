@@ -49,5 +49,27 @@
   let cortes = 0;
   addEventListener('webglcontextlost', () => di({ corte: ++cortes }), true);
   addEventListener('webglcontextrestored', () => setTimeout(() => texturas('tras corte ' + cortes), 1000), true);
+  // Tras el primer corte abre un combate y lo deja en pausa, para que el segundo corte lo pille parado.
+  const combate = async () => {
+    try {
+      await new Promise((ok, mal) => {
+        const g = document.createElement('script');
+        g.src = 'jefes/jefes.js';
+        g.onload = ok;
+        g.onerror = mal;
+        document.head.append(g);
+      });
+      const caja = document.createElement('div');
+      caja.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#000';
+      document.body.append(caja);
+      const abierto = await window.Jefes.abrir(caja, { id: 'coloso', perfil: window.Gesta3D.S.prof, modo: 'ficha' });
+      await new Promise((ok) => setTimeout(ok, 15000));
+      window.Jefes.pausa(true);
+      di({ combate: abierto });
+    } catch (e) {
+      di({ combate: String(e) });
+    }
+  };
+  addEventListener('webglcontextrestored', () => setTimeout(combate, 45000), { capture: true, once: true });
   setInterval(() => texturas('reloj'), 20000);
 })();

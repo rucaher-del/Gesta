@@ -20,12 +20,20 @@ for n in 1 2; do
   sleep 25
   xcrun simctl io "$ID" screenshot "arranque/ios-$n.png"
 done
-# Mata el proceso gráfico de WebKit, como hace iOS cuando falta memoria: el héroe tiene que volver entero.
-for n in 1 2; do
-  pkill -9 -f com.apple.WebKit.GPU && echo "::notice::Proceso gráfico cortado ($n)" || echo "::warning::No se encuentra el proceso gráfico de WebKit"
+# Mata el proceso gráfico de WebKit, como hace iOS cuando falta memoria: la escena tiene que volver entera.
+corta() {
+  pkill -9 -f com.apple.WebKit.GPU && echo "::notice::Proceso gráfico cortado" || echo "::warning::No se encuentra el proceso gráfico de WebKit"
   sleep 30
-  xcrun simctl io "$ID" screenshot "arranque/ios-corte-$n.png"
+}
+corta
+xcrun simctl io "$ID" screenshot arranque/ios-corte.png
+for _ in $(seq 1 18); do
+  sleep 10
+  if grep -q '\[sonda\].*"combate":' arranque/registro.txt; then break; fi
 done
+xcrun simctl io "$ID" screenshot arranque/ios-combate-pausa.png
+corta
+xcrun simctl io "$ID" screenshot arranque/ios-combate-corte.png
 grep -o '\[sonda\].*' arranque/registro.txt | tail -12 | sed 's/^/::notice::/' || true
 xcrun simctl spawn "$ID" launchctl list | grep com.kalurafit.app
 if ! grep -q '\[sonda\].*"lienzo":true' arranque/registro.txt; then
