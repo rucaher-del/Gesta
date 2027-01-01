@@ -11,3 +11,6 @@ capacitor-cordova-ios-plugins
 # Generated Config files
 App/App/capacitor.config.json
 App/App/config.xml
+
+# Lo recrea `npm run sync`. En el repo rompe la publicación de GitHub Pages, que no admite enlaces rotos
+App/CapApp-SPM/symlinks

@@ -25,6 +25,9 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
+      - name: Comprobar que GitHub Pages puede empaquetar el repo
+        working-directory: .
+        run: tar --dereference --hard-dereference -cf /dev/null --exclude=.git --exclude=.github .
       - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm, cache-dependency-path: movil/package-lock.json }
       - uses: actions/setup-java@v6
